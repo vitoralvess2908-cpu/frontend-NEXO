@@ -4,7 +4,7 @@
 // Pesquisa de serviços — NEXO
 // Exibe informações do serviço e foto do prestador
 // ==========================================================
-
+const API_BASE_URL = "https://nexo-backend-9yyb.onrender.com";
 // Imagem padrão caso o prestador não tenha foto
 const FOTO_PADRAO = "./img/perfil-padrao.png";
 

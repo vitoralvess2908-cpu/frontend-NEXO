@@ -2,7 +2,7 @@
 // pesquisa-servicos.js — pesquisa de serviços para EMPRESA
 // Mesma lógica da pesquisa do cliente + proteção de role e botão Sair.
 // ==========================================================
-
+const API_BASE_URL = "https://nexo-backend-9yyb.onrender.com";
 const FOTO_PADRAO = "./img/perfil-padrao.png";
 
 const form = document.getElementById("form-filtros");
