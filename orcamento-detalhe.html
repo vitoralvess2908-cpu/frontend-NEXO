@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nexo | Propostas do orçamento</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="orcamento.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <span class="marca">Nexo</span>
+    <a href="dashboard-empresa.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+    <a href="pesquisa.html"><i class="ti ti-search"></i> Pesquisar serviços</a>
+    <a href="orcamentos-empresa.html" class="ativo"><i class="ti ti-file-invoice"></i> Orçamentos</a>
+    <a href="relatorio-empresa.html"><i class="ti ti-chart-bar"></i> Relatório</a>
+  </nav>
+
+  <main class="container">
+    <p><a href="orcamentos-empresa.html">&larr; Voltar aos pedidos</a></p>
+    <p id="aviso" class="aviso" hidden></p>
+
+    <!-- Dados do pedido (preenchido pelo JS) -->
+    <section class="card" id="cabecalho"></section>
+
+    <h2>Propostas recebidas</h2>
+    <div id="propostas" class="propostas-grid"></div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="orcamento-comum.js"></script>
+  <script src="orcamento-detalhe.js"></script>
+</body>
+</html>

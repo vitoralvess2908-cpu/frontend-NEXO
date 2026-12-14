@@ -1,0 +1,159 @@
+/* ===== Espaçamento geral da página ===== */
+.container > * + * {
+    margin-top: 32px;
+}
+
+/* Reseta margens soltas (o espaçamento agora vem da regra acima) */
+.container .card,
+.container .stats,
+.container .aviso,
+.container .titulo-pagina {
+    margin-bottom: 0;
+}
+
+/* ===== Título ===== */
+.titulo-pagina {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+}
+.titulo-pagina h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: #0f2a5f;
+}
+
+/* ===== Aviso ===== */
+.aviso {
+    background: #dbeafe;
+    color: #0f2a5f;
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-weight: 500;
+}
+
+/* ===== Cards ===== */
+.container .card {
+    padding: 28px;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(15, 42, 95, 0.06);
+}
+.container .card-topo {
+    margin-bottom: 20px;
+}
+
+/* ===== Filtros ===== */
+.filtros {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+.filtros label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #374151;
+}
+.filtros input,
+.filtros select {
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 11px 14px;
+    min-width: 170px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #fff;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.filtros input:focus,
+.filtros select:focus {
+    outline: none;
+    border-color: #0f2a5f;
+    box-shadow: 0 0 0 3px rgba(15, 42, 95, 0.12);
+}
+.filtros button {
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: 0;
+    padding: 12px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.btn-secundario {
+    background: #fff;
+    color: #0f2a5f;
+    border: 1px solid #0f2a5f !important;
+    transition: background 0.2s;
+}
+.btn-secundario:hover {
+    background: #eef2fb;
+}
+
+/* ===== Totais ===== */
+.stats-relatorio {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+/* ===== Tabelas ===== */
+.tabela-scroll {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+th, td {
+    text-align: left;
+    padding: 14px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+th {
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #6b7280;
+    background: #f9fafb;
+}
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+tbody tr:hover {
+    background: #f9fafb;
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 900px) {
+    .filtros label,
+    .filtros input,
+    .filtros select {
+        width: 100%;
+    }
+    .filtros {
+        gap: 16px;
+    }
+}
+
+@media (max-width: 700px) {
+    .container > * + * {
+        margin-top: 24px;
+    }
+    .container .card {
+        padding: 20px;
+    }
+    .stats-relatorio {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .titulo-pagina h1 {
+        font-size: 1.5rem;
+    }
+}

@@ -1,0 +1,248 @@
+/* =========================================================
+   Nexo - Estilo das telas de recuperação de senha
+   (esqueci-senha.html e redefinir-senha.html)
+   Se as cores não baterem com o resto do projeto,
+   ajuste apenas as variáveis abaixo.
+   ========================================================= */
+:root {
+  --azul-escuro: #0f2a4a;   /* cor da navbar */
+  --azul-principal: #1d4ed8; /* botões e foco */
+  --azul-hover: #1e40af;
+  --fundo: #f3f4f6;          /* cinza claro do fundo */
+  --card: #ffffff;
+  --texto: #1f2937;
+  --texto-suave: #6b7280;
+  --borda: #d1d5db;
+  --erro: #b91c1c;
+  --erro-fundo: #fee2e2;
+  --sucesso: #166534;
+  --sucesso-fundo: #dcfce7;
+  --info: #1e40af;
+  --info-fundo: #dbeafe;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  background: var(--azul-escuro);
+  padding: 16px 32px;
+}
+
+.navbar a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- Área central ---------- */
+.conteudo {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+/* ---------- Card ---------- */
+.card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 36px 32px;
+  box-shadow: 0 10px 30px rgba(15, 42, 74, 0.1);
+  animation: entrar 0.35s ease;
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Ícone circular no topo do card */
+.icone-topo {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: var(--info-fundo);
+  color: var(--azul-principal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+}
+
+.card h1 {
+  text-align: center;
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.subtitulo {
+  text-align: center;
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+/* ---------- Formulário ---------- */
+.campo {
+  margin-bottom: 18px;
+}
+
+.campo label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* Wrapper para colocar o ícone dentro do input */
+.input-wrap {
+  position: relative;
+}
+
+.input-wrap > i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--texto-suave);
+  font-size: 18px;
+  pointer-events: none;
+}
+
+.input-wrap input {
+  width: 100%;
+  padding: 12px 44px 12px 42px;
+  border: 1.5px solid var(--borda);
+  border-radius: 10px;
+  font-size: 1rem;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-wrap input:focus {
+  outline: none;
+  border-color: var(--azul-principal);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+}
+
+/* Campo do código: letras grandes e espaçadas */
+.input-pin {
+  text-align: center;
+  font-size: 1.6rem !important;
+  font-weight: 700;
+  letter-spacing: 10px;
+  padding-left: 14px !important;
+  padding-right: 14px !important;
+}
+
+/* Botão de mostrar/ocultar senha */
+.btn-olho {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: var(--texto-suave);
+  font-size: 20px;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+}
+
+.btn-olho:hover {
+  color: var(--azul-principal);
+}
+
+/* ---------- Botão principal ---------- */
+.btn-principal {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: var(--azul-principal);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-principal:hover:not(:disabled) {
+  background: var(--azul-hover);
+}
+
+.btn-principal:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-principal:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* ---------- Mensagens na página (no lugar do alert) ---------- */
+.mensagem {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.mensagem.visivel { display: flex; }
+.mensagem.erro    { background: var(--erro-fundo);    color: var(--erro); }
+.mensagem.sucesso { background: var(--sucesso-fundo); color: var(--sucesso); }
+.mensagem.info    { background: var(--info-fundo);    color: var(--info); }
+
+/* ---------- Links ---------- */
+.links {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.links a {
+  color: var(--azul-principal);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.links a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Celular ---------- */
+@media (max-width: 480px) {
+  .card { padding: 28px 20px; }
+  .navbar { padding: 14px 20px; }
+}

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="cadastro.css"> <!-- Folha de estilo da página -->
+    <link rel="stylesheet" href="navbar.css"> <!-- Folha de estilo da Navbar -->
+    <link rel="icon" type="image/x-icon" href="logos\X.png"> <!-- Ícone da página -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet"> <!-- Fonte Quicksand -->
+    <link rel="stylesheet" href="avisos.css" />
+    <link rel="stylesheet" href="transicao.css" />
+  
+    <title>Nexo - Cadastro</title>
+</head>
+<body>
+    <div id="navbar"></div> <!-- Div para a Navbar -->
+    <script src="navbar.js"></script> <!-- Script da Navbar -->
+
+    <section id="cadastro" class="section">
+        <div class="cadastro-container">
+
+            <!-- Painel esquerdo: escolha do tipo de conta -->
+            <div class="tipo-conta">
+                <div class="boas-vindas">
+                    <h1>Bem-vindo à Nexo</h1>
+                </div>
+
+                <h2>Como você quer se cadastrar?</h2>
+                <p class="tipo-subtitulo">Escolha o tipo de conta para continuar</p>
+
+                <div class="opcoes-conta">
+                    <button type="button" class="opcao-conta ativo" data-tipo="cliente" onclick="selecionarTipo('cliente')">
+                        <div class="opcao-icone">
+                            <img src="icones\cliente.png" alt="Cliente" width="40px">
+                        </div>
+                        <div class="opcao-txt">
+                            <h4>Cliente (pessoa física)</h4>
+                            <p>Quero contratar serviços de prestadores verificados na plataforma.</p>
+                        </div>
+                    </button>
+
+                    <!-- NOVO: opção Empresa -->
+                    <button type="button" class="opcao-conta" data-tipo="empresa" onclick="selecionarTipo('empresa')">
+                        <div class="opcao-icone">
+                            <!-- Ícone de prédio em SVG (troque por <img src="icones\empresa.png"> se preferir) -->
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-label="Empresa">
+                                <path d="M3 21h18"/>
+                                <path d="M5 21V7l8-4v18"/>
+                                <path d="M19 21V11l-6-4"/>
+                                <path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01"/>
+                            </svg>
+                        </div>
+                        <div class="opcao-txt">
+                            <h4>Empresa / Instituição</h4>
+                            <p>Sou uma empresa, condomínio ou associação e quero contratar prestadores.</p>
+                        </div>
+                    </button>
+
+                    <button type="button" class="opcao-conta" data-tipo="prestador" onclick="selecionarTipo('prestador')">
+                        <div class="opcao-icone">
+                            <img src="icones\engrenagem.png" alt="Prestador" width="40px">
+                        </div>
+                        <div class="opcao-txt">
+                            <h4>Prestador de serviço</h4>
+                            <p>Quero oferecer meus serviços e ser encontrado por contratantes.</p>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Painel direito: formulário -->
+            <div class="cadastro-card">
+
+                <!-- Formulário Cliente -->
+                <form id="form-cliente" action="#" method="post" class="form-cadastro ativo">
+                    <div id="aviso-cliente" class="aviso" hidden></div>
+                    <h1>Crie sua conta</h1>
+                    <p class="subtitulo">Junte-se à Nexo e conecte-se a quem realmente entrega resultados</p>
+
+                    <div class="campo">
+                        <label for="nome">Nome completo</label>
+                        <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email-cliente">E-mail</label>
+                        <input type="email" id="email-cliente" name="email" placeholder="seuemail@exemplo.com" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="senha-cliente">Senha</label>
+                        <input type="password" id="senha-cliente" name="senha" placeholder="••••••••" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="confirmar-senha-cliente">Confirmar senha</label>
+                        <input type="password" id="confirmar-senha-cliente" name="confirmar-senha" placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit" class="button-acesso btn-full">Criar conta</button>
+
+                    <p class="login-link">Já tem uma conta? <a href="login.html">Entrar</a></p>
+                </form>
+
+                <!-- NOVO: Formulário Empresa -->
+                <form id="form-empresa" action="#" method="post" class="form-cadastro">
+                    <div id="aviso-empresa" class="aviso" hidden></div>
+                    <h1>Cadastro de empresa</h1>
+                    <p class="subtitulo">Cadastre sua empresa, condomínio ou associação e contrate profissionais em poucos cliques</p>
+
+                    <div class="campo">
+                        <label for="nome-responsavel-empresa">Nome do responsável</label>
+                        <input type="text" id="nome-responsavel-empresa" name="nome-responsavel" placeholder="Digite seu nome" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="razao-social">Razão social</label>
+                        <input type="text" id="razao-social" name="razaoSocial" placeholder="Nome registrado da empresa" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="nome-fantasia">Nome fantasia</label>
+                        <input type="text" id="nome-fantasia" name="nomeFantasia" placeholder="Como a empresa é conhecida" required>
+                    </div>
+
+                    <div class="linha-campos">
+                        <div class="campo">
+                            <label for="cnpj-empresa">CNPJ</label>
+                            <input type="text" id="cnpj-empresa" name="cnpj" placeholder="00.000.000/0000-00" maxlength="18" required>
+                            <span id="mensagem-cnpj-empresa"></span>
+                        </div>
+
+                        <div class="campo">
+                            <label for="telefone-empresa">Telefone</label>
+                            <input type="tel" id="telefone-empresa" name="telefone" placeholder="(11) 90000-0000" maxlength="15" autocomplete="tel" required>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="endereco-empresa">Endereço</label>
+                        <input type="text" id="endereco-empresa" name="endereco" placeholder="Rua, número, bairro, cidade - UF" autocomplete="street-address" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email-empresa">E-mail</label>
+                        <input type="email" id="email-empresa" name="email" placeholder="empresa@exemplo.com" required>
+                    </div>
+
+                    <div class="linha-campos">
+                        <div class="campo">
+                            <label for="senha-empresa">Senha</label>
+                            <input type="password" id="senha-empresa" name="senha" placeholder="••••••••" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="confirmar-senha-empresa">Confirmar senha</label>
+                            <input type="password" id="confirmar-senha-empresa" name="confirmar-senha" placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="button-acesso btn-full" id="cadastroEmpresa">Cadastrar empresa</button>
+
+                    <p class="login-link">Já tem uma conta? <a href="login.html">Entrar</a></p>
+                </form>
+
+                <!-- Formulário Prestador -->
+                <form id="form-prestador" action="#" method="post" class="form-cadastro">
+                    <div id="aviso-prestador" class="aviso" hidden></div>
+                    <h1>Cadastro de prestador</h1>
+                    <p class="subtitulo">Cadastre sua empresa ou serviço e comece a receber oportunidades reais</p>
+
+                    <div class="campo">
+                        <label for="nome-responsavel">Nome do responsável</label>
+                        <input type="text" id="nome-responsavel" name="nome-responsavel" placeholder="Digite seu nome" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="nome-empresa">Nome da empresa / serviço</label>
+                        <input type="text" id="nome-empresa" name="nome-empresa" placeholder="Digite o nome da empresa" required>
+                    </div>
+
+                    <div class="linha-campos">
+                        <div class="campo">
+                            <label for="cnpj">CNPJ</label>
+                            <input type="text" id="cnpj" name="cnpj" placeholder="00.000.000/0000-00" maxlength="18" required>
+                            <span id="mensagem-cnpj"></span>
+                        </div>
+
+                        <div class="campo">
+                            <label for="cep">CEP</label>
+                            <input type="text" id="cep" name="cep" placeholder="00000-000" maxlength="9" autocomplete="postal-code" required>
+                        </div>
+                    </div>
+
+                    <div class="linha-campos">
+                        <div class="campo">
+                            <label for="logradouro">Rua / Avenida</label>
+                            <input type="text" id="logradouro" name="logradouro" autocomplete="address-line1" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="numero">Número</label>
+                            <input type="text" id="numero" name="numero" placeholder="123 ou S/N" required>
+                        </div>
+                    </div>
+
+                    <div class="linha-campos">
+                        <div class="campo">
+                            <label for="bairro">Bairro</label>
+                            <input type="text" id="bairro" name="bairro" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="complemento">Complemento (opcional)</label>
+                            <input type="text" id="complemento" name="complemento" placeholder="Apto, bloco, sala...">
+                        </div>
+                    </div>
+
+                    <div class="linha-campos">
+                        <div class="campo">
+                            <label for="cidade">Cidade</label>
+                            <input type="text" id="cidade" name="cidade" autocomplete="address-level2" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="estado">Estado (UF)</label>
+                            <input type="text" id="estado" name="estado" maxlength="2" autocomplete="address-level1" required>
+                        </div>
+                    </div>
+
+                    <!-- Campos que existem de fato na tabela Prestador -->
+                    <div class="campo">
+                        <label for="descricao-prestador">Descrição dos seus serviços</label>
+                        <textarea id="descricao-prestador" name="descricao" rows="3" placeholder="Conte um pouco sobre os serviços que você oferece" required></textarea>
+                    </div>
+
+                    <div class="linha-campos">
+                        <div class="campo">
+                            <label for="preco-hora">Preço por hora (R$)</label>
+                            <input type="number" id="preco-hora" name="precoHora" min="0" step="0.01" placeholder="0,00" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="experiencia">Experiência (anos)</label>
+                            <input type="number" id="experiencia" name="experiencia" min="0" placeholder="0" required>
+                        </div>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email-prestador">E-mail</label>
+                        <input type="email" id="email-prestador" name="email" placeholder="seuemail@exemplo.com" required>
+                    </div>
+
+                    <div class="linha-campos">
+                        <div class="campo">
+                            <label for="senha-prestador">Senha</label>
+                            <input type="password" id="senha-prestador" name="senha" placeholder="••••••••" required>
+                        </div>
+
+                        <div class="campo">
+                            <label for="confirmar-senha-prestador">Confirmar senha</label>
+                            <input type="password" id="confirmar-senha-prestador" name="confirmar-senha" placeholder="••••••••" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="button-acesso btn-full" id="cadastroPrestador">Cadastrar como prestador</button>
+                    <p class="login-link">Já tem uma conta? <a href="login.html">Entrar</a></p>
+
+                </form>
+
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function selecionarTipo(tipo) {
+            // Atualiza botões de seleção
+            document.querySelectorAll('.opcao-conta').forEach(function (btn) {
+                btn.classList.toggle('ativo', btn.dataset.tipo === tipo);
+            });
+
+            // Atualiza formulário exibido
+            document.querySelectorAll('.form-cadastro').forEach(function (form) {
+                form.classList.remove('ativo');
+            });
+            document.getElementById('form-' + tipo).classList.add('ativo');
+        }
+    </script>
+<script src="config.js"></script>
+<script src="cadastro.js"></script>
+<script src="transicao.js" defer></script>
+<script src="avisos.js"></script>
+</body>
+</html>

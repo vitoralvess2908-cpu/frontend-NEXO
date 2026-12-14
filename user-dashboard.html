@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meus agendamentos | Nexo</title>
+
+    <!-- Ícones Tabler (mesmos do login e do dashboard do prestador) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+    <link rel="stylesheet" href="user-dashboard.css">
+</head>
+<body>
+
+    <!-- ===== Navbar ===== -->
+    <header class="navbar">
+        <a class="navbar-logo" href="index.html">Nexo</a>
+        <nav class="navbar-links">
+            <a class="navbar-link" href="pesquisa.html">
+                <i class="ti ti-search"></i> Buscar serviços
+            </a>
+            <button type="button" class="navbar-link"
+                    onclick="localStorage.removeItem('token'); window.location.href='login.html'">
+                <i class="ti ti-logout"></i> Sair
+            </button>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- ===== Cabeçalho do perfil ===== -->
+        <section class="card perfil-header">
+            <div class="avatar"><i class="ti ti-user"></i></div>
+
+            <div class="perfil-dados">
+                <h1 id="nomeUsuario">Carregando...</h1>
+                <p id="emailUsuario" class="perfil-email"></p>
+                <span id="membroDesde" class="perfil-chip"></span>
+            </div>
+
+            <div class="info-resumo">
+                <span class="info-valor" id="qtdAgendamentos">0</span>
+                <span class="info-rotulo">Agendamentos</span>
+            </div>
+        </section>
+
+        <!-- ===== Calendário + lista ===== -->
+        <section class="agenda-grid">
+            <div class="card">
+                <h2 class="card-titulo">Calendário</h2>
+                <div id="calendarioAgendamentos"></div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-titulo">Meus agendamentos</h2>
+                <div id="listaAgendamentos" class="agendamentos-lista"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="user-dashboard.js"></script>
+</body>
+</html>

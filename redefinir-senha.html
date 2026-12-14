@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexo - Redefinir senha</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="redefinir-senha.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="index.html">Nexo</a>
+  </header>
+
+  <main class="conteudo">
+    <section class="card">
+      <div class="icone-topo"><i class="ti ti-shield-lock"></i></div>
+
+      <h1>Criar nova senha</h1>
+      <p class="subtitulo">
+        Digite o código enviado para <strong id="email-exibido"></strong> e escolha sua nova senha.
+      </p>
+
+      <div id="mensagem" class="mensagem" role="alert"></div>
+
+      <form id="form-redefinir">
+        <!-- Código de 6 dígitos -->
+        <div class="campo">
+          <label for="pin">Código de verificação</label>
+          <div class="input-wrap">
+            <input type="text" id="pin" class="input-pin" placeholder="000000"
+                   maxlength="6" inputmode="numeric" autocomplete="one-time-code" required />
+          </div>
+        </div>
+
+        <!-- Nova senha -->
+        <div class="campo">
+          <label for="nova-senha">Nova senha</label>
+          <div class="input-wrap">
+            <i class="ti ti-lock"></i>
+            <input type="password" id="nova-senha" placeholder="Mínimo 6 caracteres"
+                   minlength="6" required autocomplete="new-password" />
+            <button type="button" class="btn-olho" data-alvo="nova-senha" aria-label="Mostrar senha">
+              <i class="ti ti-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Confirmar senha -->
+        <div class="campo">
+          <label for="confirmar-senha">Confirmar nova senha</label>
+          <div class="input-wrap">
+            <i class="ti ti-lock-check"></i>
+            <input type="password" id="confirmar-senha" placeholder="Repita a senha"
+                   required autocomplete="new-password" />
+            <button type="button" class="btn-olho" data-alvo="confirmar-senha" aria-label="Mostrar senha">
+              <i class="ti ti-eye"></i>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-redefinir" class="btn-principal">
+          <i class="ti ti-check"></i>
+          <span>Alterar senha</span>
+        </button>
+      </form>
+
+      <p class="links">
+        Não recebeu? <a href="esqueci-senha.html">Reenviar código</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="redefinir-senha.js"></script>
+</body>
+</html>

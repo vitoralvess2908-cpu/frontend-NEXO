@@ -1,0 +1,195 @@
+/* Slogan */
+.info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    padding: 70px;
+    padding-top: 20px;
+}
+
+.titulo-info {
+    max-width: 500px;
+}
+
+.titulo-info h1 {
+    margin-bottom: 15px;
+    font-size: 60px;
+}
+
+.titulo-info p {
+    font-size: 20px;
+}
+
+/* Quadrado azul da direita - Dashboard */
+.dashboard-titulo {
+    display: inline-block;
+    width: fit-content;
+    padding: 4px 10px;
+    color: #ffffff;
+    font-size: 14px;
+    background: var(--cor-primaria);
+    border-radius: 6px;
+}
+
+.dashboard-itens {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 50%;
+    padding: 20px;
+    background: var(--cor-primaria-clara);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    min-width: 200px;
+}
+/* Itens do Dashboard */
+.dashboard-itens .cartao {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 20px;
+}
+
+/* Ícones dos cartões e do dashboard */
+.cartao .icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    background: var(--cor-primaria-clara);
+    padding: 15px;
+    font-size: 28px;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.conteudo {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Cartoes */
+.features {
+    min-width: 0;
+    padding: 60px 80px;
+    background: #ebebeb;
+}
+
+.cartoes {
+    margin-top: 42px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+/* Cartao individual */
+.cartao {
+    padding: 25px;
+}
+
+.cartoes .cartao .icone {
+    margin-bottom: 15px;
+    font-size: 22px;
+    border-radius: 12px;
+}
+
+/* Botões */
+.botoes {
+    padding: 70px;
+    padding-top: 0px;
+}
+
+/* Responsividade no celular */
+@media (max-width: 1500px) {
+    .cartoes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 1200px) {
+    .info {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 24px;
+        padding: 32px 20px;
+    }
+
+    .titulo-info {
+        max-width: none;
+    }
+
+    .titulo-info h1 {
+        font-size: 42px;
+    }
+
+    .titulo-info p {
+        font-size: 18px;
+    }
+
+    .dashboard-itens {
+        max-width: 1000px;
+        width: 100%;
+        padding: 16px;
+    }
+
+    .botoes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 20px;
+        margin-bottom: 30px;
+    }
+
+    .features {
+        padding: 40px 20px;
+    }
+
+    .cartoes {
+        gap: 16px;
+        margin-top: 28px;
+    }
+}
+
+@media (max-width: 570px) {
+    .botao-primario, .botao-branco {
+        width: 100%;
+        text-align: center;
+    }
+
+    .info {
+        padding: 28px 16px;
+    }
+
+    .titulo-info h1 {
+        font-size: 38px;
+    }
+    
+    .dashboard-itens, .botoes {
+        min-width: 0;
+    }
+
+    .cartoes {
+        grid-template-columns: 1fr;
+    }
+    .cartoes .cartao {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+    }
+    .cartao .icone {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 360px) {
+    .titulo-info h1 {
+        font-size: 35px;
+    }
+	.cartoes .cartao, .dashboard-itens .cartao {
+        display: grid;
+		grid-template-columns: repeat(1, 1fr);
+        align-items: center;
+        gap: 5px;
+    }
+}

@@ -1,0 +1,185 @@
+#sobre {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 0px;
+}
+/* Quadrado azul - Dashboard */
+.dashboard {
+    max-width: 600px;
+    height: 430px;
+    padding: 0 0 30px 90px;
+    background: var(--cor-primaria);
+    border-radius: 10px;
+    margin-top: 20px;
+    margin-left: 80px;
+}
+
+.dash-titulo {
+    display: inline-block;
+    margin: 90px 0 10px;
+    padding: 20px 30px;
+    color: #ffffff;
+    font-size: 30px;
+    border-left: 3px solid #ffffff;
+}
+
+.dash-texto {
+    color: #ffffff;
+}
+/* Texto ao lado */
+.info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 790px;
+    padding-right: 0px;
+}
+.historia {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: var(--cor-primaria);
+}
+
+.titulo {
+    padding: 30px 80px;
+}
+
+.cartao h3 {
+    color: var(--cor-primaria);
+}
+
+.indice {
+    width: 95%;
+    padding: 10px 80px;
+}
+
+.texto {
+    font-size: 17px;
+}
+/* Container de visão e valores */
+.container {
+    padding: 60px 80px;
+}
+
+/* Cartões */
+.conteudo {
+    margin-top: 40px;
+    display: flex;
+    gap: 40px;
+}
+
+.esquerda {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 45%;
+}
+
+.direita {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    width: 55%;
+}
+
+.cartao {
+    padding: 20px;
+}
+
+.esquerda .cartao {
+    flex: 1;
+}
+
+.destaque {
+    padding-left: 16px;
+    border-left: 4px solid var(--cor-primaria);
+}
+
+@media (max-width: 1200px) {
+    #sobre {
+        gap: 32px;
+        padding: 24px 16px 0;
+    }
+
+    .dashboard, .info {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 640px;
+    }
+
+    .dashboard {
+        height: auto;
+        margin-left: 0;
+        padding: 24px 20px;
+    }
+
+    .dash-titulo {
+        margin-top: 20px;
+        margin-left: 20px;
+        margin-right: 20px;
+        padding: 18px 20px;
+        font-size: 24px;
+    }
+    .dash-texto {
+        margin-bottom: 20px;
+        margin-left: 20px;
+    }
+
+    .info {
+        padding-right: 0;
+    }
+
+    .titulo {
+        padding: 0 4px;
+    }
+
+    .indice {
+        width: 100%;
+        padding: 10px 4px 0;
+    }
+
+    .container {
+        padding: 40px 16px;
+    }
+
+    .conteudo {
+        flex-direction: column;
+        margin-top: 28px;
+    }
+
+    .esquerda, .direita {
+        width: 100%;
+    }
+}
+
+@media (max-width: 720px) {
+    #sobre{
+        flex-direction: column;
+        align-items: center;
+    }
+    .dashboard {
+        padding: 22px 16px;
+    }
+
+    .dash-titulo {
+        padding: 14px 16px;
+        font-size: 20px;
+    }
+
+    .texto, .cartao p {
+        font-size: 15px;
+    }
+
+    .direita {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 300px) {
+    h3 {
+        font-size: 15px;
+    }
+    .dash-texto {
+        font-size: 12px;
+    }
+}

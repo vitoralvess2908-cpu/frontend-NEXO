@@ -1,0 +1,2 @@
+// Usa o backend local no seu computador e o do Render quando o site está publicado
+const API_URL = location.hostname === "localhost" || location.hostname === "127.0.0.1"? "http://localhost:3001": "https://nexo-backend-9yyb.onrender.com";

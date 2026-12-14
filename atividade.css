@@ -1,0 +1,217 @@
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px 60px;
+}
+
+.cabecalho-pagina {
+    max-width: 760px;
+    margin-bottom: 30px;
+    padding: 0 10px;
+}
+
+.cabecalho-pagina h1 {
+    margin-bottom: 10px;
+    font-size: 37px;
+    color: var(--cor-primaria-texto);
+}
+
+.cabecalho-pagina p, .conteudo p, .conteudo li {
+    font-size: 14px;
+}
+
+.cartao-principal {
+    overflow: hidden;
+    background: var(--cor-cartao);
+    border: 1px solid var(--borda-suave);
+    border-radius: var(--raio-cartao);
+    box-shadow: var(--sombra-cartao);
+}
+
+.topo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+}
+
+.topo-formulario {
+    min-height: 100px;
+    padding: 32px 24px;
+    background-image: linear-gradient(rgba(215, 255, 216, 0.78), rgba(215, 255, 216, 0.78)), url("noticias/n-formulario/grafico.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.capa-formulario {
+    max-width: 700px;
+    width: min(100%, 820px);
+    border-radius: 16px;
+}
+
+.capa, .imagem {
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+}
+
+.conteudo {
+    padding: 24px;
+}
+
+.cabecalho-postagem {
+    margin-bottom: 24px;
+}
+
+.tag {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 20px;
+}
+
+.titulo-materia {
+    margin-bottom: 10px;
+    font-size: 32px;
+    line-height: 1.1;
+}
+
+.resumo {
+    margin-bottom: 0;
+}
+
+.bloco-conteudo + .bloco-conteudo {
+    margin-top: 28px;
+    padding-top: 28px;
+    border-top: 1px solid #e7e7e7;
+}
+
+.subtitulo-materia {
+    margin: 14px 0 10px;
+    font-size: 22px;
+}
+
+.conteudo ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.conteudo li {
+    position: relative;
+    margin-bottom: 10px;
+    padding-left: 18px;
+}
+
+.conteudo li::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.imagem {
+    margin-bottom: 10px;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.imagem-ampla {
+    max-width: 900px;
+}
+
+.imagem-media {
+    max-width: 500px;
+}
+
+.destaque-lista {
+    padding: 0;
+    background: transparent;
+}
+
+.botao-primario, .botao-secundario {
+    color: #ffffff;
+    width: 300px;
+}
+
+/* Cores das matérias */
+.atualizacao {
+    color: var(--cor-primaria-texto);
+}
+.atualizacao .topo {
+	background-color: var(--cor-primaria-clara);
+}
+.atualizacao .tag {
+    background: var(--cor-primaria-clara);
+	color: var(--cor-primaria);
+}
+.atualizacao .conteudo li::before {
+    background: var(--cor-primaria);
+}
+.noticia {
+    color: var(--cor-secundaria-texto);
+}
+.noticia .topo {
+	background-color: var(--cor-secundaria-clara);
+}
+.noticia .tag {
+    background: var(--cor-secundaria-clara);
+	color: var(--cor-secundaria);
+}
+.noticia .conteudo li::before {
+    background: var(--cor-secundaria);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .container {
+        padding: 24px 16px 40px;
+    }
+
+    .cabecalho-pagina {
+        margin-bottom: 24px;
+        padding: 0;
+    }
+
+    .cabecalho-pagina h1 {
+        font-size: 30px;
+    }
+
+    .topo, .conteudo {
+        padding: 20px;
+    }
+
+    .titulo-materia {
+        font-size: 28px;
+    }
+
+    .subtitulo-materia {
+        font-size: 20px;
+    }
+    .botao-primario, .botao-secundario {
+        width: 100%;
+    }
+}
+
+@media (max-width: 570px) {
+    .container {
+        padding: 20px 12px 32px;
+    }
+
+    .topo, .conteudo {
+        padding: 16px;
+    }
+
+    .cabecalho-pagina p, .conteudo p, .conteudo li {
+        font-size: 13px;
+    }
+
+    .titulo-materia {
+        font-size: 24px;
+    }
+}

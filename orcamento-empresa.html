@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nexo | Orçamentos</title>
+  <!-- Se você já usa outro link dos ícones Tabler nas suas páginas, mantenha o seu -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="orcamento.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <span class="marca">Nexo</span>
+    <a href="dashboard-empresa.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+    <a href="pesquisa.html"><i class="ti ti-search"></i> Pesquisar serviços</a>
+    <a href="orcamentos-empresa.html" class="ativo"><i class="ti ti-file-invoice"></i> Orçamentos</a>
+    <a href="relatorio-empresa.html"><i class="ti ti-chart-bar"></i> Relatório</a>
+  </nav>
+
+  <main class="container">
+    <h1>Pedidos de orçamento</h1>
+    <p id="aviso" class="aviso" hidden></p>
+
+    <!-- Novo pedido -->
+    <section class="card">
+      <h2>Novo pedido</h2>
+      <p style="color: var(--suave); margin-top: 0;">
+        Descreva o que você precisa. Os prestadores da categoria escolhida enviam propostas com preço, data e horário.
+      </p>
+      <form id="form-orcamento" class="form-grid">
+        <label>Título
+          <input type="text" id="titulo" maxlength="120" placeholder="Ex.: Limpeza semanal do condomínio" required />
+        </label>
+        <label>Categoria
+          <select id="categoria" required>
+            <option value="">Carregando...</option>
+          </select>
+        </label>
+        <label class="largo">Descrição
+          <textarea id="descricao" rows="4" placeholder="Detalhe o serviço, o local, a frequência..." required></textarea>
+        </label>
+        <label>Receber propostas até (opcional)
+          <input type="date" id="prazo" />
+        </label>
+        <div class="acoes largo" style="margin-top: 0;">
+          <button type="submit" class="btn" id="btn-publicar"><i class="ti ti-send"></i> Publicar pedido</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Lista -->
+    <section class="card">
+      <h2>Meus pedidos</h2>
+      <div id="lista"><p class="vazio">Carregando...</p></div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="orcamento-comum.js"></script>
+  <script src="orcamentos-empresa.js"></script>
+</body>
+</html>

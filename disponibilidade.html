@@ -1,0 +1,636 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexo | Disponibilidade de Horários</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f2f4f7;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      background: #142850;
+      color: #fff;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar h1 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .navbar span {
+      font-size: 13px;
+      opacity: 0.75;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      margin-bottom: 24px;
+    }
+
+    .card h2 {
+      font-size: 18px;
+      color: #142850;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: #6b7280;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    select,
+    input[type="time"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #111827;
+      background: #fff;
+    }
+
+    select:focus,
+    input[type="time"]:focus {
+      outline: none;
+      border-color: #142850;
+    }
+
+    .row {
+      display: flex;
+      gap: 16px;
+    }
+
+    .row > div {
+      flex: 1;
+      min-width: 0;
+    }
+
+    button {
+      background: #142850;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    button:hover {
+      background: #1c3766;
+    }
+
+    button:disabled {
+      background: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .message {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: none;
+    }
+
+    .message.success {
+      background: #ecfdf3;
+      color: #027a48;
+      border: 1px solid #a6f4c5;
+      display: block;
+    }
+
+    .message.error {
+      background: #fef3f2;
+      color: #b42318;
+      border: 1px solid #fda29b;
+      display: block;
+    }
+
+    .lista {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lista-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #f9fafb;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: #142850;
+    }
+
+    .lista-item .dia {
+      font-weight: 600;
+    }
+
+    .lista-vazio {
+      font-size: 13px;
+      color: #9ca3af;
+    }
+
+    .btn-atualizar {
+      width: 100%;
+      margin-bottom: 16px;
+      background: #fff;
+      color: #142850;
+      border: 1px solid #142850;
+    }
+
+    .btn-atualizar:hover {
+      background: #eef2ff;
+    }
+
+    @media (max-width: 480px) {
+      .navbar {
+        padding: 16px;
+      }
+
+      .container {
+        margin-top: 24px;
+      }
+
+      .card {
+        padding: 20px;
+      }
+
+      .row {
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <h1>Nexo</h1>
+    <span>Gerenciar disponibilidade</span>
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+      <h2>Nova disponibilidade</h2>
+      <p class="subtitle">
+        Defina os dias e horários em que você está disponível para atender.
+      </p>
+
+      <form id="form-disponibilidade">
+
+        <div>
+          <label for="diaSemana">Dia da semana</label>
+
+          <select id="diaSemana" required>
+            <option value="" disabled selected>Selecione o dia</option>
+            <option value="Domingo">Domingo</option>
+            <option value="Segunda-feira">Segunda-feira</option>
+            <option value="Terça-feira">Terça-feira</option>
+            <option value="Quarta-feira">Quarta-feira</option>
+            <option value="Quinta-feira">Quinta-feira</option>
+            <option value="Sexta-feira">Sexta-feira</option>
+            <option value="Sábado">Sábado</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="horaInicio">Hora de início</label>
+            <input type="time" id="horaInicio" required>
+          </div>
+
+          <div>
+            <label for="horaFim">Hora de fim</label>
+            <input type="time" id="horaFim" required>
+          </div>
+        </div>
+
+        <button type="submit" id="btn-salvar">
+          Salvar disponibilidade
+        </button>
+
+        <div id="mensagem" class="message" role="status"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Minhas disponibilidades</h2>
+
+      <p class="subtitle">
+        Horários cadastrados na sua conta.
+      </p>
+
+      <button
+        type="button"
+        id="btn-atualizar"
+        class="btn-atualizar"
+      >
+        Atualizar lista
+      </button>
+
+      <div
+        class="lista"
+        id="lista-disponibilidades"
+        aria-live="polite"
+      >
+        <span class="lista-vazio">Carregando disponibilidades...</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    
+const API_BASE_URL = "http://localhost:3001";
+
+// Endpoints do backend NEXO
+const ROTA_CADASTRAR_DISPONIBILIDADE =
+  `${API_BASE_URL}/agendamento/disponibilidade`;
+
+const ROTA_LISTAR_DISPONIBILIDADES =
+  `${API_BASE_URL}/agendamento/disponibilidades`;
+
+// Elementos do HTML
+const form = document.getElementById("form-disponibilidade");
+const btnSalvar = document.getElementById("btn-salvar");
+const btnAtualizar = document.getElementById("btn-atualizar");
+const mensagem = document.getElementById("mensagem");
+const lista = document.getElementById("lista-disponibilidades");
+
+// Dias da semana
+const diasSemana = [
+  "Domingo",
+  "Segunda-feira",
+  "Terça-feira",
+  "Quarta-feira",
+  "Quinta-feira",
+  "Sexta-feira",
+  "Sábado"
+];
+
+// Exibe mensagens na tela
+function mostrarMensagem(texto, tipo = "") {
+  if (!mensagem) return;
+
+  mensagem.textContent = texto;
+  mensagem.className = `message ${tipo}`;
+}
+
+function limparMensagem() {
+  if (!mensagem) return;
+
+  mensagem.textContent = "";
+  mensagem.className = "message";
+}
+
+// Recupera o token JWT salvo durante o login
+function obterToken() {
+  return localStorage.getItem("token");
+}
+
+// Exibe uma mensagem na lista
+function mostrarListaVazia(texto) {
+  if (!lista) return;
+
+  lista.replaceChildren();
+
+  const span = document.createElement("span");
+  span.className = "lista-vazio";
+  span.textContent = texto;
+
+  lista.appendChild(span);
+}
+
+// Converte o dia da semana para um texto legível
+function formatarDia(dia) {
+  if (typeof dia === "number" && dia >= 0 && dia <= 6) {
+    return diasSemana[dia];
+  }
+
+  // Também aceita números armazenados como strings
+  if (
+    typeof dia === "string" &&
+    dia.trim() !== "" &&
+    /^[0-6]$/.test(dia.trim())
+  ) {
+    return diasSemana[Number(dia)];
+  }
+
+  return dia ?? "Dia não informado";
+}
+
+// Formata horários para HH:mm quando chegam com segundos
+function formatarHorario(horario) {
+  if (!horario) return "--:--";
+
+  const texto = String(horario);
+
+  // Aceita "09:30:00" ou uma data ISO contendo horário
+  const correspondencia = texto.match(/(?:T)?(\d{2}:\d{2})(?::\d{2})?/);
+
+  return correspondencia ? correspondencia[1] : texto;
+}
+
+// Renderiza as disponibilidades retornadas pela API
+function renderizarDisponibilidades(disponibilidades) {
+  if (!lista) return;
+
+  lista.replaceChildren();
+
+  if (!Array.isArray(disponibilidades)) {
+    mostrarListaVazia(
+      "A API retornou um formato inesperado. Confira o controller."
+    );
+    return;
+  }
+
+  if (disponibilidades.length === 0) {
+    mostrarListaVazia("Nenhuma disponibilidade cadastrada.");
+    return;
+  }
+
+  disponibilidades.forEach((disponibilidade) => {
+    const item = document.createElement("div");
+    item.className = "lista-item";
+
+    const dia = document.createElement("span");
+    dia.className = "dia";
+    dia.textContent = formatarDia(disponibilidade.diaSemana);
+
+    const horario = document.createElement("span");
+
+    // Os nomes precisam corresponder aos campos retornados
+    // pelo seu model/controller do Prisma.
+    const inicio = formatarHorario(
+      disponibilidade.horaInicio ??
+      disponibilidade.horarioInicio ??
+      disponibilidade.horaInicio
+    );
+
+    const fim = formatarHorario(
+      disponibilidade.horaFim ??
+      disponibilidade.horarioFim
+    );
+
+    horario.textContent = `${inicio} - ${fim}`;
+
+    item.append(dia, horario);
+    lista.appendChild(item);
+  });
+}
+
+// Busca somente as disponibilidades do usuário autenticado
+async function carregarDisponibilidades() {
+  const token = obterToken();
+
+  if (!token) {
+    mostrarListaVazia(
+      "Faça login para consultar suas disponibilidades."
+    );
+
+    mostrarMensagem(
+      "Sua sessão não foi encontrada. Entre novamente na sua conta.",
+      "error"
+    );
+
+    return;
+  }
+
+  if (btnAtualizar) {
+    btnAtualizar.disabled = true;
+    btnAtualizar.textContent = "Carregando...";
+  }
+
+  mostrarListaVazia("Buscando disponibilidades...");
+  limparMensagem();
+
+  try {
+    const response = await fetch(ROTA_LISTAR_DISPONIBILIDADES, {
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/json"
+      }
+    });
+
+    if (response.status === 401 || response.status === 403) {
+      throw new Error(
+        "Sessão inválida ou sem permissão. Faça login novamente."
+      );
+    }
+
+    if (!response.ok) {
+      throw new Error(
+        `Erro ao consultar disponibilidades (HTTP ${response.status}).`
+      );
+    }
+
+    const resultado = await response.json();
+
+    // Aceita array direto ou objeto com disponibilidades
+    const disponibilidades = Array.isArray(resultado)
+      ? resultado
+      : resultado?.disponibilidades;
+
+    renderizarDisponibilidades(disponibilidades);
+
+  } catch (error) {
+    console.error(
+      "Erro ao carregar disponibilidades:",
+      error
+    );
+
+    mostrarListaVazia(
+      error.message || "Não foi possível conectar ao servidor."
+    );
+  } finally {
+    if (btnAtualizar) {
+      btnAtualizar.disabled = false;
+      btnAtualizar.textContent = "Atualizar lista";
+    }
+  }
+}
+
+// Cadastra uma nova disponibilidade
+if (form) {
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    limparMensagem();
+
+    const campoDia = document.getElementById("diaSemana");
+    const campoInicio = document.getElementById("horaInicio");
+    const campoFim = document.getElementById("horaFim");
+
+    if (!campoDia || !campoInicio || !campoFim) {
+      mostrarMensagem(
+        "Não foi possível encontrar todos os campos do formulário.",
+        "error"
+      );
+      return;
+    }
+
+    const diaSemana = campoDia.value;
+    const horaInicio = campoInicio.value;
+    const horaFim = campoFim.value;
+
+    if (!diaSemana || !horaInicio || !horaFim) {
+      mostrarMensagem(
+        "Preencha todos os campos da disponibilidade.",
+        "error"
+      );
+      return;
+    }
+
+    if (horaFim <= horaInicio) {
+      mostrarMensagem(
+        "A hora de fim deve ser posterior à hora de início.",
+        "error"
+      );
+      return;
+    }
+
+    const token = obterToken();
+
+    if (!token) {
+      mostrarMensagem(
+        "Sua sessão expirou. Faça login novamente.",
+        "error"
+      );
+      return;
+    }
+
+    if (btnSalvar) {
+      btnSalvar.disabled = true;
+      btnSalvar.textContent = "Salvando...";
+    }
+
+    try {
+      const response = await fetch(
+        ROTA_CADASTRAR_DISPONIBILIDADE,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+            Accept: "application/json"
+          },
+          body: JSON.stringify({
+            diaSemana,
+            horaInicio,
+            horaFim
+          })
+        }
+      );
+
+      const resultado = await response.json().catch(() => ({}));
+
+      if (response.status === 401 || response.status === 403) {
+        throw new Error(
+          "Sessão inválida ou sem permissão. Faça login novamente."
+        );
+      }
+
+      if (!response.ok) {
+        throw new Error(
+          resultado.message ||
+          resultado.erro ||
+          `Erro ao cadastrar disponibilidade (HTTP ${response.status}).`
+        );
+      }
+
+      mostrarMensagem(
+        "Disponibilidade cadastrada com sucesso!",
+        "success"
+      );
+
+      form.reset();
+
+      // Atualiza a lista com os dados reais do banco
+      await carregarDisponibilidades();
+
+      // Mantém a mensagem de sucesso após atualizar a lista
+      mostrarMensagem(
+        "Disponibilidade cadastrada com sucesso!",
+        "success"
+      );
+
+    } catch (error) {
+      console.error(
+        "Erro ao cadastrar disponibilidade:",
+        error
+      );
+
+      mostrarMensagem(
+        error.message || "Erro ao conectar com o servidor.",
+        "error"
+      );
+    } finally {
+      if (btnSalvar) {
+        btnSalvar.disabled = false;
+        btnSalvar.textContent = "Salvar disponibilidade";
+      }
+    }
+  });
+}
+
+// Botão para atualizar a lista manualmente
+if (btnAtualizar) {
+  btnAtualizar.addEventListener(
+    "click",
+    carregarDisponibilidades
+  );
+}
+
+// Carrega a lista ao abrir a página
+carregarDisponibilidades();
+
+  </script>
+
+</body>
+</html>

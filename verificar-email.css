@@ -1,0 +1,230 @@
+/* =========================
+   VARIÁVEIS (ajuste para bater com o login.css)
+   ========================= */
+:root {
+  --azul-escuro: #0f2a4a;
+  --azul-principal: #2563eb;
+  --azul-hover: #1d4ed8;
+  --azul-claro: #e8f0fe;
+  --fundo: #f3f5f9;
+  --branco: #ffffff;
+  --texto: #1f2937;
+  --texto-suave: #6b7280;
+  --borda: #d9dee7;
+  --raio: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+/* =========================
+   NAVBAR
+   ========================= */
+.navbar {
+  background: var(--azul-escuro);
+  padding: 16px 32px;
+}
+
+.navbar-logo {
+  color: var(--branco);
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+}
+
+/* =========================
+   CARD CENTRALIZADO
+   ========================= */
+.verificar-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+}
+
+.verificar-card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--branco);
+  border-radius: var(--raio);
+  padding: 40px 32px 32px;
+  box-shadow: 0 10px 30px rgba(15, 42, 74, 0.1);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Ícone circular no topo */
+.verificar-icone {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 4px;
+  border-radius: 50%;
+  background: var(--azul-claro);
+  color: var(--azul-principal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+}
+
+.verificar-card h2 {
+  font-size: 1.5rem;
+  color: var(--azul-escuro);
+}
+
+.verificar-texto {
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.verificar-texto strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--texto);
+  word-break: break-all; /* e-mails longos não estouram o card */
+}
+
+/* =========================
+   CAMPO DO PIN
+   ========================= */
+#pin {
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px 12px;
+  border: 2px solid var(--borda);
+  border-radius: 12px;
+  background: var(--fundo);
+  text-align: center;
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: 0.6rem;
+  text-indent: 0.6rem; /* compensa o letter-spacing para centralizar de verdade */
+  color: var(--azul-escuro);
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+#pin::placeholder {
+  color: #c3c9d4;
+}
+
+#pin:focus {
+  outline: none;
+  background: var(--branco);
+  border-color: var(--azul-principal);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+#pin:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================
+   BOTÕES
+   ========================= */
+.btn-confirmar,
+.btn-reenviar {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, opacity 0.2s;
+}
+
+.btn-confirmar {
+  border: none;
+  background: var(--azul-principal);
+  color: var(--branco);
+}
+
+.btn-confirmar:hover:not(:disabled) {
+  background: var(--azul-hover);
+}
+
+.btn-confirmar:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.btn-reenviar {
+  border: 2px solid var(--borda);
+  background: transparent;
+  color: var(--azul-principal);
+}
+
+.btn-reenviar:hover:not(:disabled) {
+  background: var(--azul-claro);
+  border-color: var(--azul-principal);
+}
+
+.btn-confirmar:disabled,
+.btn-reenviar:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* =========================
+   MENSAGEM E LINK DE VOLTAR
+   ========================= */
+/* Some quando está vazia, para não deixar espaço sobrando.
+   As cores de erro/sucesso/carregando continuam vindo do avisos.css */
+#mensagem {
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+#mensagem:empty {
+  display: none;
+}
+
+.verificar-voltar {
+  margin-top: 4px;
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.verificar-voltar:hover {
+  color: var(--azul-principal);
+}
+
+/* =========================
+   MOBILE
+   ========================= */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 14px 20px;
+  }
+
+  .verificar-card {
+    padding: 32px 20px 24px;
+  }
+
+  #pin {
+    font-size: 1.6rem;
+    letter-spacing: 0.4rem;
+    text-indent: 0.4rem;
+  }
+}

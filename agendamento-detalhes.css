@@ -1,0 +1,334 @@
+/* agendamento-detalhes.css */
+
+.det-card {
+    --det-borda: #e5e7eb;
+    --det-fundo-suave: #f8fafc;
+    --det-texto: #0f172a;
+    --det-texto-suave: #64748b;
+    --det-primaria: #4f46e5;
+    --det-primaria-suave: #eef2ff;
+
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--det-borda);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.18);
+    color: var(--det-texto);
+    animation: det-entrada 0.35s ease both;
+}
+
+@keyframes det-entrada {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Topo ---------- */
+.det-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 24px 28px;
+    background: linear-gradient(135deg, var(--det-primaria-suave), #fff 70%);
+    border-bottom: 1px solid var(--det-borda);
+}
+
+.det-topo h1 {
+    margin: 0 0 4px;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+
+.det-subtitulo {
+    margin: 0;
+    color: var(--det-texto-suave);
+    font-size: 0.9rem;
+}
+
+/* Badge de status (sobrescreve as cores do dashboard só aqui) */
+.det-topo .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.det-topo .status::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.det-topo .status.marcado    { background: #fef3c7; color: #92400e; }
+.det-topo .status.confirmado { background: #dbeafe; color: #1e40af; }
+.det-topo .status.concluido  { background: #dcfce7; color: #166534; }
+.det-topo .status.cancelado  { background: #fee2e2; color: #991b1b; }
+
+/* ---------- Progresso ---------- */
+.det-progresso {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 22px 28px 6px;
+}
+
+.det-progresso li {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    position: relative;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--det-texto-suave);
+    text-align: center;
+}
+
+/* linha entre os passos */
+.det-progresso li:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    right: 50%;
+    width: 100%;
+    height: 2px;
+    background: var(--det-borda);
+    z-index: 0;
+}
+
+.det-progresso li.feito:not(:first-child)::before,
+.det-progresso li.atual:not(:first-child)::before {
+    background: var(--det-primaria);
+}
+
+.det-passo {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--det-borda);
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.det-progresso li.feito .det-passo {
+    background: var(--det-primaria);
+    border-color: var(--det-primaria);
+    color: #fff;
+}
+
+.det-progresso li.atual .det-passo {
+    border-color: var(--det-primaria);
+    color: var(--det-primaria);
+    box-shadow: 0 0 0 4px var(--det-primaria-suave);
+}
+
+.det-progresso li.atual,
+.det-progresso li.feito { color: var(--det-texto); }
+
+.det-cancelado {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 22px 28px 0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* ---------- Grade de informações ---------- */
+.det-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    padding: 22px 28px;
+}
+
+.det-bloco {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px;
+    background: var(--det-fundo-suave);
+    border: 1px solid var(--det-borda);
+    border-radius: 12px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.det-bloco:hover {
+    border-color: #c7d2fe;
+    box-shadow: 0 4px 14px -8px rgba(79, 70, 229, 0.35);
+}
+
+.det-bloco-largo { grid-column: 1 / -1; }
+
+.det-icone {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--det-primaria-suave);
+    color: var(--det-primaria);
+    font-size: 1.25rem;
+}
+
+.det-conteudo { min-width: 0; }
+
+.det-rotulo {
+    margin-bottom: 4px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--det-texto-suave);
+}
+
+.det-valor {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.45;
+    word-break: break-word;
+}
+
+.det-valor strong { font-weight: 600; }
+
+.det-valor small {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.85rem;
+    color: var(--det-texto-suave);
+}
+
+/* ---------- Ações ---------- */
+.det-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 18px 28px 24px;
+    border-top: 1px solid var(--det-borda);
+    background: var(--det-fundo-suave);
+}
+
+.det-acoes .btn-agendamento,
+.det-acoes .btn-chat {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.det-acoes .btn-agendamento:hover:not(:disabled),
+.det-acoes .btn-chat:hover {
+    transform: translateY(-1px);
+}
+
+.det-acoes .btn-agendamento:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.det-acoes .btn-confirmar,
+.det-acoes .btn-concluir {
+    background: var(--det-primaria);
+    color: #fff;
+    box-shadow: 0 6px 16px -6px rgba(79, 70, 229, 0.6);
+}
+.det-acoes .btn-confirmar:hover:not(:disabled),
+.det-acoes .btn-concluir:hover:not(:disabled) { background: #4338ca; }
+
+.det-acoes .btn-cancelar {
+    background: #fff;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+.det-acoes .btn-cancelar:hover:not(:disabled) { background: #fef2f2; }
+
+.det-acoes .btn-chat {
+    background: #fff;
+    color: var(--det-texto);
+    border-color: var(--det-borda);
+    margin-left: auto; /* empurra o chat pra direita */
+}
+.det-acoes .btn-chat:hover { background: var(--det-primaria-suave); }
+
+/* ---------- Aviso inline ---------- */
+.aviso {
+    max-width: 760px;
+    margin: 0 auto 16px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    animation: det-entrada 0.25s ease both;
+}
+.aviso.erro    { background: #fee2e2; color: #991b1b; }
+.aviso.sucesso { background: #dcfce7; color: #166534; }
+
+/* ---------- Estado vazio / carregando ---------- */
+.det-card .empty-state {
+    padding: 48px 28px;
+    text-align: center;
+    color: var(--det-texto-suave);
+}
+
+.det-carregando {
+    display: grid;
+    gap: 14px;
+    padding: 28px;
+}
+.det-skeleton {
+    height: 64px;
+    border-radius: 12px;
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: det-brilho 1.2s infinite linear;
+}
+.det-skeleton.titulo { height: 36px; width: 60%; }
+
+@keyframes det-brilho {
+    from { background-position: 200% 0; }
+    to   { background-position: -200% 0; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 560px) {
+    .det-topo, .det-grid, .det-acoes { padding-left: 18px; padding-right: 18px; }
+    .det-progresso { padding-left: 18px; padding-right: 18px; }
+    .det-cancelado { margin-left: 18px; margin-right: 18px; }
+    .det-topo h1 { font-size: 1.25rem; }
+    .det-acoes .btn-agendamento,
+    .det-acoes .btn-chat { flex: 1 1 100%; margin-left: 0; }
+}
+
+/* Deixa claro no dashboard que o card de agendamento é clicável */
+.agendamento-detalhes[data-agendamento-id] { cursor: pointer; }

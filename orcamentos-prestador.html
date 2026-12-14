@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nexo | Orçamentos</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="orcamento.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <span class="marca">Nexo</span>
+    <a href="dashboard.html"><i class="ti ti-layout-dashboard"></i> Dashboard</a>
+    <a href="orcamentos-prestador.html" class="ativo"><i class="ti ti-file-invoice"></i> Orçamentos</a>
+  </nav>
+
+  <main class="container">
+    <h1>Orçamentos</h1>
+    <p id="aviso" class="aviso" hidden></p>
+
+    <div class="abas">
+      <button class="aba ativa" data-aba="abertos">Pedidos abertos</button>
+      <button class="aba" data-aba="propostas">Minhas propostas</button>
+    </div>
+
+    <!-- Pedidos de empresas nas categorias em que o prestador atua -->
+    <section id="aba-abertos">
+      <div id="lista-abertos"><p class="vazio">Carregando...</p></div>
+    </section>
+
+    <!-- Histórico das propostas enviadas -->
+    <section id="aba-propostas" hidden>
+      <div id="lista-propostas"><p class="vazio">Carregando...</p></div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="orcamento-comum.js"></script>
+  <script src="orcamentos-prestador.js"></script>
+</body>
+</html>

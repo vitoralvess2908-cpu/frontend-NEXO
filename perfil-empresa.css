@@ -1,0 +1,157 @@
+/* Complementa o dashboard-empresa.css (variáveis, navbar, container, card, avatar, botões) */
+
+.container-estreito {
+    max-width: 860px;
+}
+
+/* O .card do dashboard não tem espaço entre cards empilhados */
+.container-estreito .card,
+.container-estreito .boas-vindas-card {
+    margin-bottom: 20px;
+}
+
+.membro-desde {
+    font-size: 0.85rem;
+    margin-top: 6px;
+}
+
+/* =========================
+   CAMPOS DO FORMULÁRIO
+   ========================= */
+.grade-campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campo-largo {
+    grid-column: 1 / -1;
+}
+
+.campo label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--texto-suave);
+}
+
+.campo input {
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 11px 14px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--texto);
+    width: 100%;
+}
+
+.campo input:focus {
+    outline: none;
+    border-color: var(--azul-principal);
+    box-shadow: 0 0 0 3px rgba(30, 111, 217, 0.15);
+}
+
+/* Modo visualização: campos bloqueados ficam com cara de "texto" */
+.campo input:disabled {
+    background: var(--fundo);
+    color: var(--texto);
+    border-color: transparent;
+    cursor: default;
+    -webkit-text-fill-color: var(--texto); /* mantém o texto legível no Safari */
+}
+
+.campo input.invalido {
+    border-color: var(--vermelho);
+}
+
+.dica {
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+}
+
+/* =========================
+   MENSAGEM E AÇÕES
+   ========================= */
+.mensagem-form {
+    margin-top: 16px;
+    font-weight: 700;
+    font-size: 0.92rem;
+    min-height: 1.2em;
+}
+
+.mensagem-form.sucesso {
+    color: var(--verde);
+}
+
+.mensagem-form.erro {
+    color: var(--vermelho);
+}
+
+.acoes-form {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.acoes-form[hidden] {
+    display: none;
+}
+
+/* O .btn-principal do dashboard é um link; aqui também é usado em <button> */
+button.btn-principal {
+    border: none;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+button.btn-principal:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-secundario {
+    background: transparent;
+    color: var(--texto-suave);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-secundario:hover:not(:disabled) {
+    background: var(--fundo);
+}
+
+.btn-secundario:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================
+   RESPONSIVO
+   ========================= */
+@media (max-width: 640px) {
+    .grade-campos {
+        grid-template-columns: 1fr;
+    }
+
+    .acoes-form {
+        flex-direction: column-reverse;
+    }
+
+    .acoes-form button {
+        width: 100%;
+    }
+}

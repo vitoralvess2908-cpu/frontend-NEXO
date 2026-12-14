@@ -1,0 +1,336 @@
+/* user-dashboard.css - Perfil do Usuário (cliente)
+   Mesma identidade do Nexo: navbar azul escura, cards brancos arredondados, fundo cinza claro. */
+
+/* ---------- Variáveis ---------- */
+:root {
+    --azul-escuro: #0f2a4a;
+    --azul: #1d5fd1;
+    --azul-claro: #e8f0fd;
+    --fundo: #f1f4f8;
+    --card: #ffffff;
+    --texto: #1c2733;
+    --texto-suave: #5f6c7b;
+    --borda: #e3e8ef;
+
+    --verde: #1f9d55;
+    --verde-claro: #e3f6ea;
+    --amarelo: #b7791f;
+    --amarelo-claro: #fdf3dc;
+    --vermelho: #d64545;
+    --vermelho-claro: #fde8e8;
+    --cinza-claro: #eceff3;
+
+    --raio-card: 16px;
+    --raio-botao: 10px;
+    --sombra: 0 2px 10px rgba(15, 42, 74, 0.07);
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+button, input, select, textarea { font: inherit; }
+
+:focus-visible {
+    outline: 3px solid rgba(29, 95, 209, 0.45);
+    outline-offset: 2px;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    background: var(--azul-escuro);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.navbar-logo { color: #fff; font-size: 1.4rem; font-weight: 700; letter-spacing: 0.5px; text-decoration: none; }
+.navbar-links { display: flex; gap: 12px; }
+
+.navbar-link {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: var(--raio-botao);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+}
+
+.navbar-link:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* ---------- Layout ---------- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.card {
+    background: var(--card);
+    border-radius: var(--raio-card);
+    box-shadow: var(--sombra);
+    padding: 24px;
+}
+
+.card-titulo { font-size: 1.15rem; margin-bottom: 18px; }
+
+/* ---------- Cabeçalho do perfil (tudo em uma linha) ---------- */
+.perfil-header { display: flex; align-items: center; gap: 24px; }
+
+.avatar {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--azul), var(--azul-escuro));
+    color: #fff;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid var(--azul-claro);
+}
+
+.perfil-dados { flex: 1; min-width: 0; }
+.perfil-dados h1 { font-size: 1.5rem; }
+.perfil-email { color: var(--texto-suave); margin-bottom: 8px; word-break: break-word; }
+
+.perfil-chip {
+    display: inline-block;
+    background: var(--azul-claro);
+    color: var(--azul);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.info-resumo {
+    text-align: center;
+    padding: 12px 24px;
+    background: var(--azul-claro);
+    border-radius: 14px;
+}
+
+.info-valor { display: block; font-size: 1.6rem; font-weight: 700; color: var(--azul); line-height: 1.2; }
+.info-rotulo { color: var(--texto-suave); font-size: 0.85rem; }
+
+/* ---------- Calendário (esquerda) + lista (direita) ---------- */
+.agenda-grid {
+    display: grid;
+    grid-template-columns: minmax(300px, 360px) 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.agendamentos-lista,
+.calendario-detalhes { display: flex; flex-direction: column; gap: 14px; }
+
+/* ---------- Card de agendamento: HORIZONTAL ----------
+   Esquerda: serviço, prestador e data lado a lado.
+   Direita: status + botões em linha. Só empilha em telas pequenas. */
+.servico-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 16px 20px;
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--azul);
+    border-radius: 14px;
+    background: #fff;
+    transition: box-shadow 0.2s;
+}
+
+.servico-item:hover { box-shadow: var(--sombra); }
+
+/* Informações em linha, quebrando para a linha de baixo só se faltar espaço */
+.agendamento-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    min-width: 0;
+    flex: 1;
+}
+
+.agendamento-servico { font-weight: 600; font-size: 1.05rem; }
+.agendamento-prestador { color: var(--texto-suave); font-size: 0.93rem; }
+
+.agendamento-data-hora {
+    background: var(--cinza-claro);
+    color: var(--texto);
+    font-size: 0.85rem;
+    padding: 3px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* Status + botões em uma linha, com espaço confortável entre eles */
+.agendamento-lado-direito {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+/* Selo de status (classes geradas pelo JS: .status.marcado, etc.) */
+.status {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--cinza-claro);
+    color: var(--texto-suave);
+}
+
+.status.marcado    { background: var(--amarelo-claro);  color: var(--amarelo); }
+.status.confirmado { background: var(--azul-claro);     color: var(--azul); }
+.status.concluido  { background: var(--verde-claro);    color: var(--verde); }
+.status.cancelado  { background: var(--vermelho-claro); color: var(--vermelho); }
+
+/* Cores da borda lateral acompanham o status, usando :has() (suportado nos navegadores atuais) */
+.servico-item:has(.status.marcado)    { border-left-color: var(--amarelo); }
+.servico-item:has(.status.concluido)  { border-left-color: var(--verde); }
+.servico-item:has(.status.cancelado)  { border-left-color: var(--vermelho); }
+
+.btn-agendamento,
+.btn-chat,
+.btn-secundario {
+    border: none;
+    border-radius: var(--raio-botao);
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: filter 0.2s, transform 0.1s;
+}
+
+.btn-agendamento:hover:not(:disabled),
+.btn-chat:hover,
+.btn-secundario:hover { filter: brightness(0.93); }
+.btn-agendamento:active { transform: translateY(1px); }
+.btn-agendamento:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn-cancelar  { background: var(--vermelho-claro); color: var(--vermelho); }
+.btn-chat      { background: var(--cinza-claro); color: var(--texto); }
+.btn-secundario { background: var(--azul); color: #fff; padding: 10px 20px; }
+
+/* Estado vazio: convite para agir */
+.empty-state {
+    text-align: center;
+    color: var(--texto-suave);
+    padding: 32px 16px;
+    background: var(--fundo);
+    border: 1px dashed var(--borda);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+/* ---------- Calendário ---------- */
+.calendario-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.calendario-header h3 { font-size: 1rem; }
+
+.calendario-header button {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: var(--cinza-claro);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.calendario-header button:hover { background: #dfe4ea; }
+
+.calendario-dias-semana,
+.calendario-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+
+.dia-semana-label { text-align: center; font-size: 0.78rem; font-weight: 600; color: var(--texto-suave); padding-bottom: 6px; }
+
+.dia-calendario {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.15s;
+}
+
+.dia-calendario:hover { background: var(--cinza-claro); }
+.dia-vazio { cursor: default; pointer-events: none; }
+.dia-com-agendamento { background: var(--azul-claro); color: var(--azul); font-weight: 700; }
+.dia-selecionado,
+.dia-selecionado:hover { background: var(--azul); color: #fff; }
+
+.dia-badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--vermelho);
+    color: #fff;
+    font-size: 0.65rem;
+    line-height: 16px;
+    text-align: center;
+}
+
+.calendario-detalhes { margin-top: 18px; }
+.calendario-detalhes > p { color: var(--texto-suave); font-size: 0.9rem; text-align: center; }
+
+/* Dentro do calendário o espaço é estreito: o card volta a empilhar */
+.calendario-detalhes .servico-item { flex-direction: column; align-items: flex-start; }
+.calendario-detalhes .agendamento-lado-direito { justify-content: flex-start; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 960px) {
+    .agenda-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+    .navbar { padding: 12px 16px; }
+    .navbar-link { padding: 8px 10px; font-size: 0.85rem; }
+    .perfil-header { flex-wrap: wrap; }
+    .info-resumo { width: 100%; }
+    .servico-item { flex-direction: column; align-items: flex-start; }
+    .agendamento-lado-direito { justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}

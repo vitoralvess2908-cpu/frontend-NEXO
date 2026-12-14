@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexo - Painel da Empresa</title>
+
+    <!-- Barra invertida do caminho trocada por "/": funciona em qualquer servidor -->
+    <link rel="icon" type="image/x-icon" href="logos/X.png">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard-empresa.css">
+    <link rel="stylesheet" href="avisos.css" />
+    <link rel="stylesheet" href="transicao.css" />
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar-empresa">
+        <a class="logo" href="dashboard-empresa.html">NE<span>XO</span></a>
+
+        <nav class="nav-links">
+            <a href="dashboard-empresa.html" class="ativo">Painel</a>
+            <a href="pesquisa-servicos.html">Buscar serviços</a>
+            <a href="historico-agendamentos.html">Agendamentos</a>
+            <a href="perfil-empresa.html">Perfil</a>
+            <a href="relatorio-empresa.html">Relatórios</a>
+            <a href="orcamento-empresa.html">Orçamentos</a>
+        </nav>
+
+        <button type="button" class="btn-sair" id="btnSair">Sair</button>
+    </header>
+
+    <main class="container">
+
+        <!-- ESTADO: carregando / erro -->
+        <p class="estado-pagina" id="estadoPagina">Carregando seu painel...</p>
+
+        <!-- CONTEÚDO (aparece depois que os dados chegam) -->
+        <div id="conteudo" hidden>
+
+            <!-- BOAS-VINDAS -->
+            <section class="boas-vindas-card">
+                <div class="avatar" id="avatarEmpresa">N</div>
+                <div class="boas-vindas-txt">
+                    <h1 id="nomeFantasia">Empresa</h1>
+                    <p id="razaoSocial"></p>
+                </div>
+                <a href="pesquisa-servicos.html" class="btn-principal">Contratar serviço</a>
+            </section>
+
+            <!-- ESTATÍSTICAS -->
+            <section class="stats">
+                <div class="stat-card">
+                    <span class="stat-numero" id="statTotal">0</span>
+                    <span class="stat-label">Total de contratações</span>
+                </div>
+                <div class="stat-card aguardando">
+                    <span class="stat-numero" id="statAguardando">0</span>
+                    <span class="stat-label">Aguardando confirmação</span>
+                </div>
+                <div class="stat-card confirmado">
+                    <span class="stat-numero" id="statConfirmados">0</span>
+                    <span class="stat-label">Confirmados</span>
+                </div>
+                <div class="stat-card concluido">
+                    <span class="stat-numero" id="statConcluidos">0</span>
+                    <span class="stat-label">Concluídos</span>
+                </div>
+            </section>
+
+            <!-- ACESSO RÁPIDO -->
+            <section class="acessos">
+                <a class="acesso-card" href="pesquisa-servicos.html">
+                    <h3>Pesquisar serviços</h3>
+                    <p>Encontre prestadores, compare preços e horários.</p>
+                </a>
+                <a class="acesso-card" href="historico-agendamentos.html">
+                    <h3>Histórico</h3>
+                    <p>Acompanhe todas as contratações da empresa.</p>
+                </a>
+                <a class="acesso-card" href="perfil-empresa.html">
+                    <h3>Perfil da empresa</h3>
+                    <p>Veja e atualize os dados cadastrais.</p>
+                </a>
+                <a class="acesso-card" href="orcamento-empresa.html">
+    <h3>Pedir orçamento</h3>
+    <p>Descreva o que precisa e receba propostas de vários prestadores.</p>
+</a>
+            </section>
+
+            <!-- PRÓXIMOS AGENDAMENTOS -->
+            <section class="card">
+                <div class="card-topo">
+                    <h2>Próximos agendamentos</h2>
+                    <a href="historico-agendamentos.html" class="link-ver-todos">Ver todos</a>
+                </div>
+
+                <div id="listaAgendamentos" class="lista-agendamentos"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="dashboard-empresa.js"></script>
+    <script src="transicao.js" defer></script>
+    <script src="avisos.js"></script>
+</body>
+</html>

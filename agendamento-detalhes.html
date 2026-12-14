@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Detalhes do agendamento | Nexo</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+    <!-- Reaproveita navbar, cards, botões e as cores de .status do dashboard -->
+    <link rel="stylesheet" href="dashboard.css">
+    <!-- Só o que é específico desta tela -->
+    <link rel="stylesheet" href="agendamento-detalhes.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a class="navbar-logo" href="index.html">Nexo</a>
+        <nav class="navbar-links">
+            <a class="navbar-link" href="dashboard.html">
+                <i class="ti ti-arrow-left"></i> Voltar ao painel
+            </a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- Avisos na própria página (substitui alert) -->
+        <div id="aviso" class="aviso" role="status" hidden></div>
+
+        <!-- Preenchido pelo JS -->
+        <section id="detalhes" class="card det-card">
+            <p class="empty-state">Carregando agendamento...</p>
+        </section>
+
+    </main>
+
+    <script src="config.js"></script>
+    <script src="agendamento-detalhes.js"></script>
+    
+</body>
+</html>

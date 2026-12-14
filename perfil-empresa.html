@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexo - Perfil da empresa</title>
+
+    <link rel="icon" type="image/x-icon" href="logos\X.png">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Base compartilhada (navbar, cores, cards, botões) + estilos desta página -->
+    <link rel="stylesheet" href="dashboard-empresa.css">
+    <link rel="stylesheet" href="perfil-empresa.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar-empresa">
+        <a class="logo" href="dashboard-empresa.html">NE<span>XO</span></a>
+
+        <nav class="nav-links">
+            <a href="dashboard-empresa.html">Painel</a>
+            <a href="pesquisa-servicos.html">Buscar serviços</a>
+            <a href="historico-agendamentos.html">Agendamentos</a>
+            <a href="perfil-empresa.html" class="ativo">Perfil</a>
+        </nav>
+
+        <button type="button" class="btn-sair" id="btnSair">Sair</button>
+    </header>
+
+    <main class="container container-estreito">
+
+        <!-- ESTADO: carregando / erro -->
+        <p class="estado-pagina" id="estadoPagina">Carregando perfil...</p>
+
+        <div id="conteudo" hidden>
+
+            <!-- CABEÇALHO DO PERFIL -->
+            <section class="boas-vindas-card">
+                <div class="avatar" id="avatarEmpresa">N</div>
+                <div class="boas-vindas-txt">
+                    <h1 id="tituloNomeFantasia">Empresa</h1>
+                    <p id="tituloRazaoSocial"></p>
+                    <p class="membro-desde" id="membroDesde"></p>
+                </div>
+                <button type="button" class="btn-principal" id="btnEditar">Editar perfil</button>
+            </section>
+
+            <!-- DADOS DA EMPRESA -->
+            <form id="formPerfil" class="card" novalidate>
+                <div class="card-topo">
+                    <h2>Dados da empresa</h2>
+                </div>
+
+                <div class="grade-campos">
+                    <div class="campo">
+                        <label for="razaoSocial">Razão social</label>
+                        <input type="text" id="razaoSocial" name="razaoSocial" disabled required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="nomeFantasia">Nome fantasia</label>
+                        <input type="text" id="nomeFantasia" name="nomeFantasia" disabled required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="cnpj">CNPJ</label>
+                        <!-- Sempre somente leitura: o CNPJ identifica a empresa -->
+                        <input type="text" id="cnpj" name="cnpj" disabled readonly>
+                        <small class="dica">O CNPJ não pode ser alterado.</small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="telefone">Telefone</label>
+                        <input type="tel" id="telefone" name="telefone" maxlength="15" disabled required>
+                    </div>
+
+                    <div class="campo campo-largo">
+                        <label for="endereco">Endereço</label>
+                        <input type="text" id="endereco" name="endereco" disabled required>
+                    </div>
+                </div>
+
+                <p class="mensagem-form" id="mensagemForm" role="status" aria-live="polite"></p>
+
+                <div class="acoes-form" id="acoesForm" hidden>
+                    <button type="button" class="btn-secundario" id="btnCancelarEdicao">Cancelar</button>
+                    <button type="submit" class="btn-principal" id="btnSalvar">Salvar alterações</button>
+                </div>
+            </form>
+
+            <!-- DADOS DE ACESSO (somente leitura) -->
+            <section class="card">
+                <div class="card-topo">
+                    <h2>Dados de acesso</h2>
+                </div>
+
+                <div class="grade-campos">
+                    <div class="campo">
+                        <label for="responsavel">Responsável</label>
+                        <input type="text" id="responsavel" disabled readonly>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">E-mail de login</label>
+                        <input type="email" id="email" disabled readonly>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="perfil-empresa.js"></script>
+</body>
+</html>

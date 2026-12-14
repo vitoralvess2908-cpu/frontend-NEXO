@@ -1,0 +1,52 @@
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  border: 1px solid;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* display:flex sobrescreve o atributo hidden, então precisa desta regra */
+.aviso[hidden] {
+  display: none;
+}
+
+.aviso--carregando {
+  background: #e8f0fe;
+  border-color: #b6ccf5;
+  color: #1a3a7a;
+}
+
+.aviso--sucesso {
+  background: #e6f6ec;
+  border-color: #a8dcb8;
+  color: #14532d;
+}
+
+.aviso--erro {
+  background: #fdecec;
+  border-color: #f5b5b5;
+  color: #7f1d1d;
+}
+
+.aviso__spinner {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: aviso-girar 0.8s linear infinite;
+}
+
+@keyframes aviso-girar {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aviso__spinner { animation-duration: 2s; }
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chat | Nexo</title>
+
+  <!-- Ícones Tabler (mesmos do dashboard) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <!-- Base compartilhada (variáveis, navbar, cards) + estilos desta página -->
+  <link rel="stylesheet" href="user-dashboard.css" />
+  <link rel="stylesheet" href="chat.css" />
+</head>
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <header class="navbar">
+    <a class="navbar-logo" href="index.html">Nexo</a>
+    <nav class="navbar-links">
+      <button type="button" id="btnVoltar" class="navbar-link">
+        <i class="ti ti-arrow-left"></i> Voltar
+      </button>
+      <button type="button" id="btnSair" class="navbar-link">
+        <i class="ti ti-logout"></i> Sair
+      </button>
+    </nav>
+  </header>
+
+  <main class="container chat-container">
+    <section class="card chat-card">
+
+      <!-- Cabeçalho da conversa -->
+      <header class="chat-topo">
+        <div class="chat-icone"><i class="ti ti-messages"></i></div>
+        <div class="chat-topo-texto">
+          <h1 id="chatTitulo">Chat do agendamento</h1>
+          <p>As mensagens se atualizam sozinhas.</p>
+        </div>
+      </header>
+
+      <!-- Mensagens -->
+      <div id="listaMensagens" class="chat-mensagens" aria-live="polite"></div>
+
+      <!-- Erro de conexão / envio -->
+      <p id="chatErro" class="chat-erro" role="alert" hidden></p>
+
+      <!-- Campo de envio -->
+      <form id="formMensagem" class="chat-form">
+        <input
+          id="inputMensagem"
+          type="text"
+          placeholder="Digite sua mensagem..."
+          maxlength="1000"
+          autocomplete="off"
+          aria-label="Mensagem"
+          required
+        />
+        <button type="submit" id="btnEnviar" class="btn-secundario">
+          <i class="ti ti-send"></i> Enviar
+        </button>
+      </form>
+
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>

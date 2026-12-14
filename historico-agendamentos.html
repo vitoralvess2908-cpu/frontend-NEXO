@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexo - Histórico de agendamentos</title>
+
+    <link rel="icon" type="image/x-icon" href="logos\X.png">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Base compartilhada (navbar, cores, selos, botões) + estilos desta página -->
+    <link rel="stylesheet" href="dashboard-empresa.css">
+    <link rel="stylesheet" href="historico-agendamento.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar-empresa">
+        <a class="logo" href="dashboard-empresa.html">NE<span>XO</span></a>
+
+        <nav class="nav-links">
+            <a href="dashboard-empresa.html">Painel</a>
+            <a href="pesquisa-servicos.html">Buscar serviços</a>
+            <a href="historico-agendamentos.html" class="ativo">Agendamentos</a>
+            <a href="perfil-empresa.html">Perfil</a>
+        </nav>
+
+        <button type="button" class="btn-sair" id="btnSair">Sair</button>
+    </header>
+
+    <main class="container">
+
+        <div class="titulo-pagina">
+            <h1>Histórico de agendamentos</h1>
+            <p>Acompanhe, cancele ou conclua as contratações da sua empresa.</p>
+        </div>
+
+        <!-- ESTADO: carregando / erro -->
+        <p class="estado-pagina" id="estadoPagina">Carregando agendamentos...</p>
+
+        <div id="conteudo" hidden>
+
+            <!-- ABAS POR STATUS -->
+            <nav class="abas" id="abasStatus" aria-label="Filtrar por status"></nav>
+
+            <!-- BUSCA E ORDEM -->
+            <section class="filtros-historico">
+                <div class="filtro filtro-busca">
+                    <label for="campoBusca">Buscar</label>
+                    <input
+                        type="search"
+                        id="campoBusca"
+                        placeholder="Serviço ou prestador..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="filtro">
+                    <label for="campoOrdem">Ordenar por</label>
+                    <select id="campoOrdem">
+                        <option value="recentes">Mais recentes</option>
+                        <option value="antigos">Mais antigos</option>
+                    </select>
+                </div>
+            </section>
+
+            <p class="contador" id="contador" aria-live="polite"></p>
+
+            <!-- LISTA -->
+            <section class="card">
+                <div id="listaAgendamentos" class="lista-agendamentos"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="historico-agendamentos.js"></script>
+</body>
+</html>

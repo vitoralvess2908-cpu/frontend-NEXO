@@ -1,0 +1,57 @@
+@view-transition {
+  navigation: auto;
+}
+
+/* Cross-fade com um leve deslocamento para cima na página nova */
+::view-transition-old(root) {
+  animation: 0.2s ease both transicao-sair;
+}
+
+::view-transition-new(root) {
+  animation: 0.3s ease both transicao-entrar;
+}
+
+@keyframes transicao-sair {
+  to { opacity: 0; }
+}
+
+@keyframes transicao-entrar {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+/* OPCIONAL: a navbar fica parada enquanto só o conteúdo troca.
+   Troque ".navbar" pelo seletor real da sua navbar azul. */
+.navbar {
+  view-transition-name: navbar;
+}
+
+/* ---------- Fallback (navegadores sem View Transitions) ----------
+   O transicao.js adiciona a classe "fallback-transicao" no <html>.
+   Só opacity aqui: transform no body quebraria elementos position:fixed. */
+html.fallback-transicao body {
+  animation: fallback-entrar 0.3s ease both;
+}
+
+html.fallback-transicao.saindo body {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+@keyframes fallback-entrar {
+  from { opacity: 0; }
+}
+
+/* Respeita quem desativou animações no sistema */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  html.fallback-transicao body,
+  html.fallback-transicao.saindo body {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,0 +1,171 @@
+/* Complementa o dashboard-empresa.css (variáveis, navbar, container, card, selos de status) */
+
+/* =========================
+   TÍTULO
+   ========================= */
+.titulo-pagina {
+    margin-bottom: 20px;
+}
+
+.titulo-pagina h1 {
+    font-size: 1.7rem;
+    color: var(--azul-escuro);
+}
+
+.titulo-pagina p {
+    color: var(--texto-suave);
+    margin-top: 4px;
+}
+
+/* =========================
+   ABAS DE STATUS
+   ========================= */
+.abas {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 16px;
+}
+
+.aba {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--texto-suave);
+    background: var(--card);
+    border: 2px solid transparent;
+    border-radius: 999px;
+    padding: 9px 16px;
+    cursor: pointer;
+    white-space: nowrap;
+    box-shadow: var(--sombra);
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.aba:hover {
+    color: var(--azul-escuro);
+}
+
+.aba.ativa {
+    color: #fff;
+    background: var(--azul-escuro);
+}
+
+.aba-contagem {
+    background: var(--fundo);
+    color: var(--azul-escuro);
+    border-radius: 999px;
+    padding: 1px 9px;
+    font-size: 0.8rem;
+}
+
+.aba.ativa .aba-contagem {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+/* =========================
+   FILTROS
+   ========================= */
+.filtros-historico {
+    background: var(--card);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    padding: 18px 24px;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.filtro {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.filtro label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--texto-suave);
+}
+
+.filtro input,
+.filtro select {
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 11px 14px;
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--texto);
+    width: 100%;
+}
+
+.filtro input:focus,
+.filtro select:focus {
+    outline: none;
+    border-color: var(--azul-principal);
+    box-shadow: 0 0 0 3px rgba(30, 111, 217, 0.15);
+}
+
+.contador {
+    color: var(--texto-suave);
+    font-weight: 600;
+    font-size: 0.92rem;
+    margin: 0 0 12px 4px;
+}
+
+/* =========================
+   ITEM DA LISTA (complementa .agendamento-item)
+   ========================= */
+.agendamento-acoes {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.btn-concluir {
+    background: transparent;
+    color: var(--verde);
+    border: 1px solid var(--verde);
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-concluir:hover:not(:disabled) {
+    background: var(--verde);
+    color: #fff;
+}
+
+.btn-concluir:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Agendamentos cancelados ficam levemente apagados */
+.agendamento-item.item-cancelado {
+    opacity: 0.7;
+}
+
+/* =========================
+   RESPONSIVO
+   ========================= */
+@media (max-width: 600px) {
+    .filtros-historico {
+        grid-template-columns: 1fr;
+    }
+
+    .agendamento-acoes {
+        width: 100%;
+    }
+}

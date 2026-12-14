@@ -1,0 +1,505 @@
+/* dashboard.css - Perfil do Prestador
+   Identidade do Nexo: navbar azul escura, cards brancos arredondados, fundo cinza claro. */
+
+/* ---------- Variáveis ---------- */
+:root {
+    --azul-escuro: #0f2a4a;
+    --azul: #1d5fd1;
+    --azul-claro: #e8f0fd;
+    --fundo: #f1f4f8;
+    --card: #ffffff;
+    --texto: #1c2733;
+    --texto-suave: #5f6c7b;
+    --borda: #e3e8ef;
+
+    --verde: #1f9d55;
+    --verde-claro: #e3f6ea;
+    --amarelo: #b7791f;
+    --amarelo-claro: #fdf3dc;
+    --vermelho: #d64545;
+    --vermelho-claro: #fde8e8;
+    --cinza-claro: #eceff3;
+
+    --raio-card: 16px;
+    --raio-botao: 10px;
+    --sombra: 0 2px 10px rgba(15, 42, 74, 0.07);
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+button, input, select, textarea { font: inherit; }
+
+:focus-visible {
+    outline: 3px solid rgba(29, 95, 209, 0.45);
+    outline-offset: 2px;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    background: var(--azul-escuro);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.navbar-logo {
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+}
+
+.navbar-links { display: flex; gap: 12px; }
+
+.navbar-link {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    padding: 8px 14px;
+    border-radius: var(--raio-botao);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+}
+
+.navbar-link:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* ---------- Layout ---------- */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.card {
+    background: var(--card);
+    border-radius: var(--raio-card);
+    box-shadow: var(--sombra);
+    padding: 24px;
+}
+
+.card-titulo {
+    font-size: 1.15rem;
+    margin-bottom: 18px;
+}
+
+.empty-state {
+    color: var(--texto-suave);
+    text-align: center;
+    padding: 28px 12px;
+    background: var(--fundo);
+    border-radius: 12px;
+    border: 1px dashed var(--borda);
+}
+
+/* ---------- Botões base ---------- */
+.btn {
+    border: none;
+    border-radius: var(--raio-botao);
+    padding: 11px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn-primario { background: var(--azul); color: #fff; }
+.btn-primario:hover:not(:disabled) { background: #174ea9; }
+
+.btn-secundario { background: var(--cinza-claro); color: var(--texto); }
+.btn-secundario:hover:not(:disabled) { background: #dfe4ea; }
+
+.btn-pequeno { padding: 7px 14px; font-size: 0.9rem; }
+
+/* ---------- Cabeçalho do perfil ---------- */
+.perfil-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+/* Sem foto: o gradiente do avatar aparece (o JS esconde a <img>) */
+.avatar {
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--azul), var(--azul-escuro));
+    overflow: hidden;
+    border: 4px solid var(--azul-claro);
+}
+
+.avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.perfil-dados { flex: 1; min-width: 0; }
+.perfil-dados h1 { font-size: 1.5rem; }
+.perfil-email { color: var(--texto-suave); margin-bottom: 10px; word-break: break-word; }
+
+.perfil-chip {
+    display: inline-block;
+    background: var(--azul-claro);
+    color: var(--azul);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* ---------- Cards de informação ---------- */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.info-card { display: flex; align-items: center; gap: 16px; }
+
+.info-icone {
+    font-size: 1.6rem;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: var(--azul-claro);
+    color: var(--azul);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.info-valor { display: block; font-size: 1.35rem; font-weight: 700; }
+.info-rotulo { color: var(--texto-suave); font-size: 0.9rem; }
+
+.descricao { color: var(--texto); white-space: pre-line; max-width: 75ch; }
+
+/* ---------- Serviços ---------- */
+.servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.servico-item {
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.servico-item:hover { box-shadow: var(--sombra); border-color: #cfd8e3; }
+
+.servico-imagem { width: 100%; height: 140px; object-fit: cover; background: var(--cinza-claro); }
+
+.servico-info { padding: 16px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.servico-titulo { font-weight: 600; }
+
+.servico-categoria {
+    background: var(--cinza-claro);
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.servico-preco { color: var(--azul); font-size: 1.1rem; }
+
+/* ---------- Agenda: calendário + lista lado a lado ---------- */
+.agenda-grid {
+    display: grid;
+    grid-template-columns: minmax(300px, 380px) 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+/* ---------- Cards de agendamento ---------- */
+.agendamentos-lista { display: flex; flex-direction: column; gap: 16px; }
+
+.agendamento-item {
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 18px;
+    background: #fff;
+    transition: box-shadow 0.2s;
+}
+
+.agendamento-item:hover { box-shadow: var(--sombra); }
+
+.agendamento-detalhes { display: flex; flex-direction: column; gap: 8px; }
+.agendamento-detalhes h4 { font-size: 1.05rem; }
+.agendamento-detalhes p { color: var(--texto-suave); font-size: 0.93rem; word-break: break-word; }
+
+/* Selo de status: combina com as classes geradas pelo JS (.status.marcado, etc.) */
+.status {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: var(--cinza-claro);
+    color: var(--texto-suave);
+}
+
+.status.marcado    { background: var(--amarelo-claro); color: var(--amarelo); }
+.status.confirmado { background: var(--azul-claro);    color: var(--azul); }
+.status.concluido  { background: var(--verde-claro);   color: var(--verde); }
+.status.cancelado  { background: var(--vermelho-claro); color: var(--vermelho); }
+
+/* Botões com mais espaço entre si e quebra de linha em telas pequenas */
+.agendamento-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--borda);
+}
+
+.agendamento-acoes:empty { display: none; }
+
+.btn-agendamento,
+.btn-chat {
+    border: none;
+    border-radius: var(--raio-botao);
+    padding: 9px 18px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: filter 0.2s, transform 0.1s;
+}
+
+.btn-agendamento:hover:not(:disabled),
+.btn-chat:hover { filter: brightness(0.93); }
+.btn-agendamento:active { transform: translateY(1px); }
+.btn-agendamento:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn-confirmar { background: var(--verde); color: #fff; }
+.btn-concluir  { background: var(--azul);  color: #fff; }
+.btn-cancelar  { background: var(--vermelho-claro); color: var(--vermelho); }
+.btn-chat      { background: var(--cinza-claro); color: var(--texto); }
+
+/* ---------- Calendário ---------- */
+.calendario-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.calendario-header h3 { font-size: 1rem; }
+
+.calendario-header button {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: var(--cinza-claro);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.calendario-header button:hover { background: #dfe4ea; }
+
+.calendario-dias-semana,
+.calendario-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+}
+
+.dia-semana-label {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+    padding-bottom: 6px;
+}
+
+.dia-calendario {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background 0.15s;
+}
+
+.dia-calendario:hover { background: var(--cinza-claro); }
+.dia-vazio { cursor: default; pointer-events: none; }
+
+.dia-com-agendamento { background: var(--azul-claro); color: var(--azul); font-weight: 700; }
+
+.dia-selecionado,
+.dia-selecionado:hover { background: var(--azul); color: #fff; }
+
+.dia-badge {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 999px;
+    background: var(--vermelho);
+    color: #fff;
+    font-size: 0.65rem;
+    line-height: 16px;
+    text-align: center;
+}
+
+.calendario-detalhes { margin-top: 18px; display: flex; flex-direction: column; gap: 14px; }
+.calendario-dica { color: var(--texto-suave); font-size: 0.9rem; text-align: center; }
+
+/* ---------- Disponibilidades ---------- */
+.disp-form {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr auto;
+    gap: 16px;
+    align-items: end;
+}
+
+.disp-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 24px 0 14px;
+}
+
+.disp-topo h3 { font-size: 1rem; }
+
+.disp-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+
+.lista-item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 16px;
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--azul);
+    border-radius: 12px;
+}
+
+.lista-item .dia { font-weight: 600; }
+.lista-item span:last-child { color: var(--texto-suave); font-size: 0.93rem; }
+.lista-vazio { color: var(--texto-suave); grid-column: 1 / -1; }
+
+/* Mensagens de sucesso/erro (classe "message success|error" vem do JS) */
+.message { margin-top: 14px; font-size: 0.93rem; border-radius: 10px; }
+.message:empty { display: none; }
+.message.success { background: var(--verde-claro); color: var(--verde); padding: 10px 14px; }
+.message.error   { background: var(--vermelho-claro); color: var(--vermelho); padding: 10px 14px; }
+
+/* ---------- Formulários ---------- */
+.campo { display: flex; flex-direction: column; gap: 6px; }
+.campo label { font-size: 0.88rem; font-weight: 600; }
+.campo small { color: var(--texto-suave); font-size: 0.8rem; }
+
+.campo input,
+.campo select,
+.campo textarea {
+    border: 1px solid #cfd8e3;
+    border-radius: var(--raio-botao);
+    padding: 10px 12px;
+    background: #fff;
+    width: 100%;
+}
+
+.campo textarea { resize: vertical; }
+
+.campo-duplo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* ---------- Modal de edição ---------- */
+/* O JS alterna display entre "none" e "flex" */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 42, 74, 0.55);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.modal-conteudo {
+    background: #fff;
+    border-radius: var(--raio-card);
+    padding: 28px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.foto-edicao { display: flex; align-items: center; gap: 18px; }
+
+#editFotoPreview {
+    display: none; /* o JS mostra quando há foto */
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--azul-claro);
+    flex-shrink: 0;
+}
+
+.modal-acoes { display: flex; justify-content: flex-end; gap: 12px; margin-top: 6px; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 900px) {
+    .agenda-grid { grid-template-columns: 1fr; }
+    .info-grid { grid-template-columns: 1fr; gap: 16px; }
+    .disp-form { grid-template-columns: 1fr 1fr; }
+    .disp-form .campo:first-child { grid-column: 1 / -1; }
+    .disp-form .btn { grid-column: 1 / -1; }
+}
+
+@media (max-width: 600px) {
+    .navbar { padding: 12px 16px; }
+    .navbar-link { padding: 8px 10px; font-size: 0.85rem; }
+    .perfil-header { flex-direction: column; text-align: center; }
+    .campo-duplo { grid-template-columns: 1fr; }
+    .agendamento-acoes .btn-agendamento,
+    .agendamento-acoes .btn-chat { flex: 1 1 100%; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}

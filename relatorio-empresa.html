@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexo - Relatório</title>
+
+    <link rel="icon" type="image/x-icon" href="logos/X.png">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard-empresa.css">
+    <link rel="stylesheet" href="relatorio-empresa.css">
+    <link rel="stylesheet" href="avisos.css" />
+    <link rel="stylesheet" href="transicao.css" />
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar-empresa">
+        <a class="logo" href="dashboard-empresa.html">NE<span>XO</span></a>
+
+        <nav class="nav-links">
+            <a href="dashboard-empresa.html">Painel</a>
+            <a href="pesquisa-servicos.html">Buscar serviços</a>
+            <a href="historico-agendamentos.html">Agendamentos</a>
+            <a href="relatorio-empresa.html" class="ativo">Relatório</a>
+            <a href="perfil-empresa.html">Perfil</a>
+        </nav>
+
+        <button type="button" class="btn-sair" id="btnSair">Sair</button>
+    </header>
+
+    <main class="container">
+
+        <section class="card-topo titulo-pagina">
+            <h1>Relatório de serviços</h1>
+            <a href="dashboard-empresa.html" class="link-ver-todos">← Voltar ao painel</a>
+        </section>
+
+        <p id="aviso" class="aviso" hidden></p>
+
+        <!-- FILTROS -->
+        <form id="filtros" class="card filtros">
+            <label>De <input type="date" id="inicio" /></label>
+            <label>Até <input type="date" id="fim" /></label>
+            <label>Status
+                <select id="status">
+                    <option value="">Todos</option>
+                    <option value="MARCADO">Marcado</option>
+                    <option value="CONFIRMADO">Confirmado</option>
+                    <option value="CANCELADO">Cancelado</option>
+                    <option value="CONCLUIDO">Concluído</option>
+                </select>
+            </label>
+            <label>Prestador
+                <select id="prestador"><option value="">Todos</option></select>
+            </label>
+            <button type="submit" class="btn-principal">Filtrar</button>
+            <button type="button" id="btn-csv" class="btn-secundario">Exportar CSV</button>
+        </form>
+
+        <!-- TOTAIS -->
+        <section class="stats stats-relatorio">
+            <div class="stat-card">
+                <span class="stat-numero" id="t-total">0</span>
+                <span class="stat-label">Total de serviços</span>
+            </div>
+            <div class="stat-card concluido">
+                <span class="stat-numero" id="t-mes">0</span>
+                <span class="stat-label">Concluídos no mês</span>
+            </div>
+            <div class="stat-card confirmado">
+                <span class="stat-numero" id="t-gasto">R$ 0,00</span>
+                <span class="stat-label">Gasto total</span>
+            </div>
+        </section>
+
+        <!-- GASTO POR PRESTADOR -->
+        <section class="card">
+            <div class="card-topo"><h2>Gasto por prestador</h2></div>
+            <div class="tabela-scroll">
+                <table>
+                    <thead><tr><th>Prestador</th><th>Serviços</th><th>Gasto</th></tr></thead>
+                    <tbody id="tb-prestadores"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- HISTÓRICO -->
+        <section class="card">
+            <div class="card-topo"><h2>Histórico</h2></div>
+            <div class="tabela-scroll">
+                <table>
+                    <thead><tr><th>Data</th><th>Horário</th><th>Serviço</th><th>Prestador</th><th>Status</th><th>Valor</th></tr></thead>
+                    <tbody id="tb-historico"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="relatorio-empresa.js"></script>
+    <script src="transicao.js" defer></script>
+    <script src="avisos.js"></script>
+</body>
+</html>

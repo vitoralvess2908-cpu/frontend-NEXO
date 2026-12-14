@@ -1,0 +1,158 @@
+/* ===== Telas de orçamento (empresa e prestador) =====
+   Identidade do Nexo: navbar azul escuro, cards brancos arredondados, fundo cinza claro */
+
+:root {
+  --azul: #0f2a5f;
+  --azul-hover: #1a3a7a;
+  --fundo: #f3f4f6;
+  --borda: #e5e7eb;
+  --texto: #111827;
+  --suave: #6b7280;
+  --verde: #15803d;
+  --vermelho: #b91c1c;
+  --amarelo: #a16207;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+  background: var(--azul);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 24px;
+  flex-wrap: wrap;
+}
+.navbar .marca { font-weight: 700; font-size: 1.25rem; margin-right: 8px; }
+.navbar a {
+  color: #cbd5e1;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.navbar a:hover,
+.navbar a.ativo { color: #fff; }
+
+/* ---------- Layout ---------- */
+.container { max-width: 1000px; margin: 24px auto; padding: 0 16px 48px; }
+h1 { margin: 0 0 16px; font-size: 1.5rem; }
+h2 { margin: 0 0 12px; font-size: 1.15rem; }
+h3 { margin: 0; font-size: 1.05rem; }
+
+.card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- Avisos (no lugar de alert) ---------- */
+.aviso {
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin: 0 0 16px;
+  font-size: 0.95rem;
+}
+.aviso-info { background: #dbeafe; color: #1e3a8a; }
+.aviso-ok   { background: #dcfce7; color: var(--verde); }
+.aviso-erro { background: #fee2e2; color: var(--vermelho); }
+
+/* ---------- Formulários ---------- */
+.form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.form-grid .largo { grid-column: 1 / -1; }
+label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; font-weight: 600; }
+input, select, textarea {
+  font: inherit;
+  font-weight: 400;
+  padding: 9px 12px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: #fff;
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--azul); outline-offset: -1px; }
+
+/* ---------- Botões ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--azul);
+  color: #fff;
+  border: 0;
+  padding: 9px 16px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn:hover { background: var(--azul-hover); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-sec { background: #fff; color: var(--azul); border: 1px solid var(--azul); }
+.btn-sec:hover { background: #eef2ff; }
+.acoes { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+
+/* ---------- Itens de lista ---------- */
+.item { border: 1px solid var(--borda); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+.item-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.meta {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: var(--suave);
+  font-size: 0.88rem;
+  margin: 8px 0;
+}
+.meta span { display: inline-flex; align-items: center; gap: 4px; }
+.descricao { margin: 8px 0 0; line-height: 1.45; white-space: pre-line; }
+.vazio { color: var(--suave); text-align: center; padding: 16px 0; margin: 0; }
+
+/* ---------- Selos de status ---------- */
+.badge { font-size: 0.78rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+.badge-aberto, .badge-enviada   { background: #dbeafe; color: #1e3a8a; }
+.badge-fechado, .badge-aceita   { background: #dcfce7; color: var(--verde); }
+.badge-cancelado, .badge-recusada { background: #fee2e2; color: var(--vermelho); }
+.tag { background: #fef9c3; color: var(--amarelo); font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+
+/* ---------- Propostas (detalhe do orçamento) ---------- */
+.propostas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.proposta { border: 1px solid var(--borda); border-radius: 12px; padding: 16px; background: #fff; }
+.proposta.destaque { border: 2px solid var(--verde); }
+.prestador { display: flex; align-items: center; gap: 12px; }
+.prestador img, .avatar {
+  width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
+  background: var(--borda); display: inline-flex; align-items: center; justify-content: center;
+  color: var(--suave); font-size: 1.4rem; flex-shrink: 0;
+}
+.prestador small { display: block; color: var(--suave); }
+.valor { font-size: 1.5rem; font-weight: 700; color: var(--azul); margin: 12px 0 4px; display: flex; align-items: center; gap: 8px; }
+.mensagem { background: var(--fundo); border-radius: 10px; padding: 10px 12px; font-size: 0.92rem; margin: 8px 0 0; white-space: pre-line; }
+
+/* ---------- Abas (prestador) ---------- */
+.abas { display: flex; gap: 8px; margin-bottom: 16px; }
+.aba {
+  background: #fff; border: 1px solid var(--borda); border-radius: 999px;
+  padding: 8px 18px; font: inherit; font-weight: 600; cursor: pointer; color: var(--suave);
+}
+.aba.ativa { background: var(--azul); color: #fff; border-color: var(--azul); }
+
+/* ---------- Formulário de proposta (dentro do card do pedido) ---------- */
+.form-area { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--borda); }
+.msg-form { margin-top: 10px; margin-bottom: 0; }
+
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .item-topo { flex-direction: column; align-items: flex-start; }
+}

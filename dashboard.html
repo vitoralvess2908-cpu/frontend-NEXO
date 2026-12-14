@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meu perfil | Nexo</title>
+
+    <!-- Ícones Tabler (mesmos do login) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <!-- NOVO: dá o cursor de mão nos cards de agendamento (abrem a tela de detalhes) -->
+    <link rel="stylesheet" href="agendamento-detalhes.css">
+</head>
+<body>
+
+    <!-- ===== Navbar ===== -->
+    <header class="navbar">
+        <a class="navbar-logo" href="index.html">Nexo</a>
+        <nav class="navbar-links">
+            <button type="button" class="navbar-link" id="btnCadastrarServico">
+                <i class="ti ti-plus"></i> Cadastrar serviço
+            </button>
+            <button type="button" class="navbar-link"
+                    onclick="localStorage.removeItem('token'); window.location.href='login.html'">
+                <i class="ti ti-logout"></i> Sair
+            </button>
+            <button type="button" class="navbar-link"
+                    onclick="window.location.href='orcamentos-prestador.html'">
+                <i class="ti ti-file-invoice"></i> Orçamentos
+            </button>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- ===== Cabeçalho do perfil ===== -->
+        <section class="card perfil-header">
+            <div class="avatar">
+                <img id="fotoPrestador" alt="Foto de perfil">
+            </div>
+
+            <div class="perfil-dados">
+                <h1 id="nomePrestador">Carregando...</h1>
+                <p id="emailPrestador" class="perfil-email"></p>
+                <span id="membroDesde" class="perfil-chip"></span>
+            </div>
+
+            <button type="button" id="btnEditarPerfil" class="btn btn-secundario">
+                <i class="ti ti-pencil"></i> Editar perfil
+            </button>
+        </section>
+
+        <!-- ===== Cards de informação ===== -->
+        <section class="info-grid">
+            <div class="card info-card">
+                <i class="ti ti-briefcase info-icone"></i>
+                <div>
+                    <span class="info-valor" id="qtdServicos">0</span>
+                    <span class="info-rotulo">Serviços</span>
+                </div>
+            </div>
+            <div class="card info-card">
+                <i class="ti ti-cash info-icone"></i>
+                <div>
+                    <span class="info-valor" id="precoHora">R$ 0,00</span>
+                    <span class="info-rotulo">Preço por hora</span>
+                </div>
+            </div>
+            <div class="card info-card">
+                <i class="ti ti-award info-icone"></i>
+                <div>
+                    <span class="info-valor" id="experienciaPrestador">0 anos</span>
+                    <span class="info-rotulo">Experiência</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Sobre ===== -->
+        <section class="card">
+            <h2 class="card-titulo">Sobre mim</h2>
+            <p id="descricaoPrestador" class="descricao"></p>
+        </section>
+
+        <!-- ===== Serviços ===== -->
+        <section class="card">
+            <h2 class="card-titulo">Meus serviços</h2>
+            <div id="listaServicos" class="servicos-grid"></div>
+        </section>
+
+        <!-- ===== Agendamentos: calendário + lista ===== -->
+        <section class="agenda-grid">
+            <div class="card">
+                <h2 class="card-titulo">Calendário</h2>
+                <div id="calendarioAgendamentos"></div>
+            </div>
+
+            <div class="card">
+                <h2 class="card-titulo">Agendamentos recebidos</h2>
+                <div id="listaAgendamentos" class="agendamentos-lista"></div>
+            </div>
+        </section>
+
+        <!-- ===== Disponibilidades ===== -->
+        <section class="card">
+            <h2 class="card-titulo">Minhas disponibilidades</h2>
+
+            <form id="form-disponibilidade" class="disp-form">
+                <div class="campo">
+                    <label for="diaSemana">Dia da semana</label>
+                    <select id="diaSemana" required>
+                        <option value="">Selecione</option>
+                        <option>Domingo</option>
+                        <option>Segunda-feira</option>
+                        <option>Terça-feira</option>
+                        <option>Quarta-feira</option>
+                        <option>Quinta-feira</option>
+                        <option>Sexta-feira</option>
+                        <option>Sábado</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="horaInicio">Início</label>
+                    <input type="time" id="horaInicio" required>
+                </div>
+
+                <div class="campo">
+                    <label for="horaFim">Fim</label>
+                    <input type="time" id="horaFim" required>
+                </div>
+
+                <button type="submit" id="btn-salvar" class="btn btn-primario">Salvar disponibilidade</button>
+            </form>
+
+            <div id="mensagem" class="message" role="status"></div>
+
+            <div class="disp-topo">
+                <h3>Horários cadastrados</h3>
+                <button type="button" id="btn-atualizar" class="btn btn-secundario btn-pequeno">Atualizar lista</button>
+            </div>
+
+            <div id="lista-disponibilidades" class="disp-lista"></div>
+        </section>
+    </main>
+
+    <!-- ===== Modal: editar perfil ===== -->
+    <div id="modalEditarPerfil" class="modal" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
+        <div class="modal-conteudo">
+            <h2 id="tituloModal">Editar perfil</h2>
+
+            <div class="foto-edicao">
+                <img id="editFotoPreview" alt="Pré-visualização da foto">
+                <div class="campo">
+                    <label for="editFoto">Foto de perfil</label>
+                    <input type="file" id="editFoto" accept="image/jpeg,image/png,image/webp">
+                    <small>JPG, PNG ou WEBP, até 5 MB.</small>
+                </div>
+            </div>
+
+            <div class="campo">
+                <label for="editDescricao">Descrição</label>
+                <textarea id="editDescricao" rows="4" placeholder="Conte um pouco sobre o seu trabalho"></textarea>
+            </div>
+
+            <div class="campo-duplo">
+                <div class="campo">
+                    <label for="editPrecoHora">Preço por hora (R$)</label>
+                    <input type="number" id="editPrecoHora" min="0" step="0.01">
+                </div>
+                <div class="campo">
+                    <label for="editExperiencia">Experiência (anos)</label>
+                    <input type="number" id="editExperiencia" min="0" step="1">
+                </div>
+            </div>
+
+            <div class="modal-acoes">
+                <button type="button" id="btnCancelarEdicao" class="btn btn-secundario">Cancelar</button>
+                <button type="button" id="btnSalvarEdicao" class="btn btn-primario">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- O script fica no fim do body: o JS busca os elementos do modal assim que carrega -->
+     <script src="config.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

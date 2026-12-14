@@ -1,0 +1,284 @@
+/* dashboard-empresa.css - Painel da empresa
+   Identidade do Nexo: navbar azul escura, cards brancos arredondados, fundo cinza claro.
+   Os nomes das classes seguem o HTML do painel (navbar-empresa, boas-vindas-card, stats...). */
+
+:root {
+    --azul-escuro: #0f2a4a;
+    --azul: #1d5fd1;
+    --azul-claro: #e8f0fd;
+    --fundo: #f1f4f8;
+    --texto: #1c2733;
+    --texto-suave: #5f6c7b;
+    --borda: #e3e8ef;
+    --verde: #1f9d55;
+    --verde-claro: #e3f6ea;
+    --amarelo: #b7791f;
+    --amarelo-claro: #fdf3dc;
+    --vermelho: #d64545;
+    --vermelho-claro: #fde8e8;
+    --cinza-claro: #eceff3;
+    --raio-card: 16px;
+    --raio-botao: 10px;
+    --sombra: 0 2px 10px rgba(15, 42, 74, 0.07);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* O JS usa o atributo hidden: garante que ele sempre esconda */
+[hidden] { display: none !important; }
+
+body {
+    font-family: "Quicksand", "Segoe UI", system-ui, sans-serif;
+    background: var(--fundo);
+    color: var(--texto);
+    line-height: 1.5;
+}
+
+button { font: inherit; }
+:focus-visible { outline: 3px solid rgba(29, 95, 209, 0.45); outline-offset: 2px; }
+
+/* ---------- Navbar ---------- */
+.navbar-empresa {
+    background: var(--azul-escuro);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 14px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo { color: #fff; font-size: 1.5rem; font-weight: 700; letter-spacing: 1px; text-decoration: none; }
+.logo span { color: #6ea8ff; }
+
+.nav-links { display: flex; gap: 8px; flex: 1; justify-content: center; }
+
+.nav-links a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: var(--raio-botao);
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav-links a:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.nav-links a.ativo { background: rgba(255, 255, 255, 0.16); color: #fff; }
+
+.btn-sair {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #fff;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: var(--raio-botao);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-sair:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* ---------- Layout ---------- */
+.container { max-width: 1100px; margin: 0 auto; padding: 28px 20px 60px; }
+
+/* #conteudo agrupa as seções: o espaçamento vertical fica aqui */
+#conteudo { display: flex; flex-direction: column; gap: 24px; }
+
+.card {
+    background: #fff;
+    border-radius: var(--raio-card);
+    box-shadow: var(--sombra);
+    padding: 24px;
+}
+
+.estado-pagina { text-align: center; color: var(--texto-suave); padding: 48px 0; }
+.estado-pagina.erro { color: var(--vermelho); font-weight: 600; }
+
+/* ---------- Boas-vindas ---------- */
+.boas-vindas-card {
+    background: #fff;
+    border-radius: var(--raio-card);
+    box-shadow: var(--sombra);
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.avatar {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--azul), var(--azul-escuro));
+    color: #fff;
+    font-size: 1.8rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid var(--azul-claro);
+}
+
+.boas-vindas-txt { flex: 1; min-width: 0; }
+.boas-vindas-txt h1 { font-size: 1.5rem; }
+.boas-vindas-txt p { color: var(--texto-suave); }
+
+.btn-principal {
+    background: var(--azul);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: 12px 22px;
+    border-radius: var(--raio-botao);
+    white-space: nowrap;
+    transition: background 0.2s;
+}
+
+.btn-principal:hover { background: #174ea9; }
+
+/* ---------- Estatísticas: 4 cards em uma linha ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+.stat-card {
+    background: #fff;
+    border-radius: var(--raio-card);
+    box-shadow: var(--sombra);
+    padding: 18px 22px;
+    border-top: 4px solid var(--azul);
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-card.aguardando { border-top-color: var(--amarelo); }
+.stat-card.confirmado { border-top-color: var(--azul); }
+.stat-card.concluido  { border-top-color: var(--verde); }
+
+.stat-numero { font-size: 1.9rem; font-weight: 700; line-height: 1.2; }
+.stat-label { color: var(--texto-suave); font-size: 0.88rem; font-weight: 500; }
+
+/* ---------- Acesso rápido ---------- */
+.acessos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+.acesso-card {
+    background: #fff;
+    border-radius: var(--raio-card);
+    box-shadow: var(--sombra);
+    padding: 20px 22px;
+    text-decoration: none;
+    color: inherit;
+    border: 1px solid transparent;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.acesso-card:hover { border-color: var(--azul); transform: translateY(-2px); }
+.acesso-card h3 { font-size: 1.05rem; color: var(--azul); margin-bottom: 4px; }
+.acesso-card p { color: var(--texto-suave); font-size: 0.9rem; }
+
+/* ---------- Próximos agendamentos ---------- */
+.card-topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+.card-topo h2 { font-size: 1.15rem; }
+.link-ver-todos { color: var(--azul); font-weight: 700; text-decoration: none; font-size: 0.92rem; }
+.link-ver-todos:hover { text-decoration: underline; }
+
+.lista-agendamentos { display: flex; flex-direction: column; gap: 14px; }
+
+/* Cada card é UMA LINHA: data | serviço + prestador | status | Chat | Cancelar */
+.agendamento-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 20px;
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    background: #fff;
+    transition: box-shadow 0.2s;
+}
+
+.agendamento-item:hover { box-shadow: var(--sombra); }
+
+.agendamento-data {
+    width: 56px;
+    flex-shrink: 0;
+    text-align: center;
+    background: var(--azul-claro);
+    color: var(--azul);
+    border-radius: 12px;
+    padding: 6px 0;
+    line-height: 1.2;
+}
+
+.agendamento-data strong { display: block; font-size: 1.3rem; }
+.agendamento-data span { font-size: 0.78rem; text-transform: capitalize; }
+
+.agendamento-info { flex: 1; min-width: 0; }
+.agendamento-info h4 { font-size: 1.02rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agendamento-info p { color: var(--texto-suave); font-size: 0.9rem; }
+
+.status {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    background: var(--cinza-claro);
+    color: var(--texto-suave);
+}
+
+.status.marcado    { background: var(--amarelo-claro);  color: var(--amarelo); }
+.status.confirmado { background: var(--azul-claro);     color: var(--azul); }
+.status.concluido  { background: var(--verde-claro);    color: var(--verde); }
+.status.cancelado  { background: var(--vermelho-claro); color: var(--vermelho); }
+
+.btn-chat,
+.btn-cancelar {
+    border: none;
+    border-radius: var(--raio-botao);
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: filter 0.2s;
+}
+
+.btn-chat { background: var(--cinza-claro); color: var(--texto); }
+.btn-cancelar { background: var(--vermelho-claro); color: var(--vermelho); }
+.btn-chat:hover,
+.btn-cancelar:hover:not(:disabled) { filter: brightness(0.93); }
+.btn-cancelar:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.vazio {
+    text-align: center;
+    color: var(--texto-suave);
+    padding: 28px 12px;
+    background: var(--fundo);
+    border: 1px dashed var(--borda);
+    border-radius: 12px;
+}
+
+.vazio a { color: var(--azul); font-weight: 700; margin-left: 6px; }
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 960px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .acessos { grid-template-columns: 1fr; }
+
+    /* Card de agendamento quebra: data + info em cima, status e botões embaixo */
+    .agendamento-item { flex-wrap: wrap; }
+    .agendamento-info { flex-basis: calc(100% - 80px); }
+}
+
+@media (max-width: 760px) {
+    .navbar-empresa { flex-wrap: wrap; padding: 12px 16px; gap: 10px; }
+    .nav-links { order: 3; width: 100%; justify-content: flex-start; overflow-x: auto; }
+    .nav-links a { padding: 6px 12px; white-space: nowrap; }
+    .boas-vindas-card { flex-wrap: wrap; }
+    .btn-principal { width: 100%; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexo — Cadastrar serviço</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <link rel="stylesheet" href="servico.css">
+  <!-- Estilos da apresentação em slides (carregar depois do servico.css) -->
+</head>
+<body>
+
+
+<div class="page-header">
+  <div class="back" onclick="history.back()">
+    <i class="ti ti-arrow-left" style="font-size:14px"></i> Meus serviços
+  </div>
+  <h1>Cadastrar serviço</h1>
+  <p>Preencha as informações abaixo para publicar seu serviço na plataforma.</p>
+</div>
+
+<div class="wrapper">
+
+  <!-- SOBRE O SERVIÇO -->
+  <div class="card">
+    <div class="card-title"><i class="ti ti-file-description"></i> Sobre o serviço</div>
+
+    <div class="field">
+      <label>Nome do serviço <span class="req">*</span></label>
+      <input type="text" id="inputTitulo" placeholder="Ex: Manutenção elétrica residencial" />
+    </div>
+
+    <div class="field">
+      <label>Categoria <span class="req">*</span></label>
+
+      <select id="inputCategoria">
+        <option value="" disabled selected>Selecione uma categoria</option>
+
+        <option value="ELETRICA">Elétrica</option>
+        <option value="HIDRAULICA">Hidráulica</option>
+        <option value="PINTURA">Pintura</option>
+        <option value="ALVENARIA">Alvenaria</option>
+        <option value="MARCENARIA">Marcenaria</option>
+        <option value="JARDINAGEM">Jardinagem</option>
+        <option value="LIMPEZA">Limpeza</option>
+        <option value="MANUTENCAO">Manutenção</option>
+        <option value="REFORMA">Reformas</option>
+        <option value="INFORMATICA">Informática</option>
+        <option value="INSTALACAO">Instalações</option>
+        <option value="OUTROS">Outros</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Descrição <span class="req">*</span></label>
+      <textarea rows="4" id="inputDescricao" placeholder="Descreva o que está incluso no serviço e o que o cliente pode esperar..."></textarea>
+    </div>
+  </div>
+
+  <!-- PREÇO & LOCAL -->
+  <div class="card">
+    <div class="card-title"><i class="ti ti-currency-dollar"></i> Preço &amp; local</div>
+
+    <div class="row2">
+      <!-- ALTERADO: o tipo de cobrança vem primeiro porque ele controla o campo de preço.
+           Os values batem com o enum TipoPreco do schema (FIXO, POR_HORA, A_COMBINAR). -->
+      <div class="field">
+        <label for="inputTipoCobranca">Tipo de cobrança <span class="req">*</span></label>
+        <select id="inputTipoCobranca">
+          <option value="" disabled selected>Selecione</option>
+          <option value="FIXO">Valor fixo</option>
+          <option value="POR_HORA">Por hora</option>
+          <option value="A_COMBINAR">A combinar</option>
+        </select>
+      </div>
+
+      <!-- ALTERADO: ganhou id no field e no rótulo para o JS mudar o texto
+           ("Preço por hora") e desabilitar o campo quando for "A combinar" -->
+      <div class="field" id="campoPreco">
+        <label for="inputPreco">
+          <span id="rotuloPreco">Preço (R$)</span>
+          <span class="req" id="asteriscoPreco">*</span>
+        </label>
+        <div class="prefix-row">
+          <span class="prefix">R$</span>
+          <input type="number" id="inputPreco" placeholder="0,00" min="0" step="0.01" style="flex:1" />
+        </div>
+        <small id="dicaPreco" class="dica-campo" hidden>
+          O cliente verá "A combinar" e negociará o valor com você.
+        </small>
+      </div>
+    </div>
+
+    <!-- NOVO: duração estimada (opcional) -->
+    <div class="field">
+      <label for="inputDuracao">Duração estimada (minutos)</label>
+      <input type="number" id="inputDuracao" placeholder="Ex: 90 (equivale a 1h30)" min="1" max="1440" step="5" />
+      <small class="dica-campo">Opcional. Ajuda o cliente a escolher o melhor horário.</small>
+    </div>
+
+    <div class="field">
+      <label>Cidade de atendimento <span class="req">*</span></label>
+      <input type="text" id="inputCidade" placeholder="Ex: São Paulo, SP" />
+    </div>
+  </div>
+
+  <!-- APRESENTAÇÃO EM SLIDES -->
+  <div class="card">
+    <div class="card-title">
+      <i class="ti ti-slideshow"></i> Apresentação do serviço <span class="req">*</span>
+    </div>
+    <p class="slides-ajuda">
+      Mostre como o seu serviço funciona. O cliente vai ver essas imagens em sequência,
+      na ordem que você definir. Envie de 2 a 10 imagens.
+    </p>
+
+    <div class="upload" id="areaSlides" tabindex="0" role="button"
+         aria-label="Adicionar imagens da apresentação">
+      <i class="ti ti-photo-plus"></i>
+      <span>Clique ou arraste as imagens aqui</span>
+      <small>JPG, PNG ou WEBP · máx. 5 MB cada · até 10 imagens</small>
+    </div>
+    <input type="file" id="inputSlides" accept="image/jpeg,image/png,image/webp" multiple style="display:none" />
+
+    <div class="slides-status">
+      <span id="contadorSlides">0 de 10 imagens</span>
+    </div>
+    <p id="erroSlides" class="slides-erro" role="alert" hidden></p>
+
+    <ol id="gridSlides" class="slides-grid"></ol>
+  </div>
+
+  <!-- FOTO DE CAPA -->
+  <div class="card">
+    <div class="card-title"><i class="ti ti-photo"></i> Foto de capa (opcional)</div>
+    <p class="slides-ajuda">
+      É a imagem que aparece na lista de serviços. Se você não enviar,
+      usamos o primeiro slide da apresentação.
+    </p>
+    <div class="upload" id="areaUpload" onclick="document.getElementById('foto').click()">
+      <i class="ti ti-cloud-upload" id="iconeUpload"></i>
+      <span id="textoUpload">Clique para enviar uma foto</span>
+      <small id="dicaUpload">JPG, PNG ou WEBP · máx. 5 MB</small>
+
+      <img id="previewFoto" alt="Pré-visualização da foto de capa do serviço" style="display:none" />
+
+    </div>
+    <input type="file" id="foto" accept="image/jpeg,image/png,image/webp" style="display:none" />
+    <button type="button" id="btnRemoverFoto" style="display:none" class="btn-pri">Remover foto</button>
+  </div>
+
+  <!-- AÇÕES -->
+  <div class="actions">
+    <button class="btn-sec" id="btnCancelar">Cancelar</button>
+    <button class="btn-pri" id="btnPublicar">
+      Publicar serviço <i class="ti ti-arrow-right" style="font-size:14px"></i>
+    </button>
+  </div>
+
+</div>
+<script src="servico.js"></script>
+</body>
+</html>

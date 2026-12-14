@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agendar serviço | Nexo</title>
+
+  <!-- Ícones Tabler (mesmos do dashboard) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+  <!-- Base compartilhada (variáveis, navbar, cards, botões) + estilos desta página -->
+  <link rel="stylesheet" href="user-dashboard.css" />
+  <link rel="stylesheet" href="agendamento.css" />
+</head>
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <header class="navbar">
+    <a class="navbar-logo" href="index.html">Nexo</a>
+    <nav class="navbar-links">
+      <button type="button" id="btn-voltar" class="navbar-link">
+        <i class="ti ti-arrow-left"></i> Voltar
+      </button>
+      <button type="button" class="navbar-link"
+              onclick="localStorage.removeItem('token'); localStorage.removeItem('usuario'); window.location.href='login.html'">
+        <i class="ti ti-logout"></i> Sair
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- Título da página (para empresas, mostra também em nome de quem é a contratação) -->
+    <section class="card agendar-titulo">
+      <div class="agendar-icone"><i class="ti ti-calendar-plus"></i></div>
+      <div class="agendar-titulo-texto">
+        <h1>Agendar serviço</h1>
+        <p id="contratante-info" class="contratante-info" hidden></p>
+      </div>
+    </section>
+
+    <!-- Estados de carregamento / erro do serviço -->
+    <div id="servico-carregando" class="aviso aviso-info">
+      <i class="ti ti-loader-2 girando"></i> Carregando dados do serviço...
+    </div>
+    <div id="servico-erro" class="aviso aviso-erro" hidden>
+      Não foi possível carregar este serviço. Volte e tente novamente.
+    </div>
+
+    <section class="agendar-grid">
+
+      <!-- ===== Coluna esquerda: serviço + prestador + horários ===== -->
+      <div class="agendar-coluna">
+
+        <!-- ----- Serviço ----- -->
+        <article id="servico-info" class="card servico-card" hidden>
+
+          <!-- Apresentação em slides (aparece quando o serviço tem 2+ imagens) -->
+          <div id="slider" class="slider" role="region" aria-roledescription="carrossel"
+               aria-label="Apresentação do serviço" tabindex="0" hidden>
+            <div id="slider-faixa" class="slider-faixa"></div>
+
+            <button type="button" id="slider-anterior" class="slider-seta slider-anterior" aria-label="Slide anterior">
+              <i class="ti ti-chevron-left"></i>
+            </button>
+            <button type="button" id="slider-proximo" class="slider-seta slider-proximo" aria-label="Próximo slide">
+              <i class="ti ti-chevron-right"></i>
+            </button>
+
+            <button type="button" id="slider-pausar" class="slider-pausar" aria-label="Pausar apresentação">
+              <i class="ti ti-player-pause"></i>
+            </button>
+
+            <span id="slider-contador" class="slider-contador" aria-live="off"></span>
+            <div id="slider-bolinhas" class="slider-bolinhas"></div>
+
+            <!-- Barra que enche até a hora de trocar de slide -->
+            <div id="slider-progresso" class="slider-progresso" aria-hidden="true">
+              <span id="slider-progresso-barra"></span>
+            </div>
+          </div>
+
+          <!-- Imagem única: usada quando não há slides -->
+          <img id="info-imagem" class="servico-imagem" alt="" hidden />
+
+          <div class="servico-corpo">
+            <div class="servico-topo">
+              <span id="info-categoria" class="perfil-chip"></span>
+              <span class="servico-id">Serviço #<span id="info-id"></span></span>
+            </div>
+
+            <h2 id="info-titulo" class="servico-titulo"></h2>
+
+            <!-- Descrição com botão "Ver mais" para textos longos -->
+            <div id="descricao-bloco" class="descricao-bloco">
+              <p id="info-descricao" class="servico-descricao"></p>
+              <button type="button" id="btn-descricao" class="btn-ver-mais" aria-expanded="false" hidden>
+                Ver mais
+              </button>
+            </div>
+
+            <!-- Detalhes do serviço. Cada <li> some sozinho se não houver dado. -->
+            <ul class="servico-detalhes">
+              <li>
+                <i class="ti ti-clock"></i>
+                <span class="detalhe-texto">
+                  <span class="detalhe-rotulo">Duração estimada</span>
+                  <span class="detalhe-valor" id="info-duracao"></span>
+                </span>
+              </li>
+              <li>
+                <i class="ti ti-map-pin"></i>
+                <span class="detalhe-texto">
+                  <span class="detalhe-rotulo">Região de atendimento</span>
+                  <span class="detalhe-valor" id="info-regiao"></span>
+                </span>
+              </li>
+              <li>
+                <i class="ti ti-calendar-event"></i>
+                <span class="detalhe-texto">
+                  <span class="detalhe-rotulo">Publicado em</span>
+                  <span class="detalhe-valor" id="info-publicado"></span>
+                </span>
+              </li>
+              <li>
+                <i class="ti ti-circle-check"></i>
+                <span class="detalhe-texto">
+                  <span class="detalhe-rotulo">Histórico</span>
+                  <span class="detalhe-valor" id="info-concluidos"></span>
+                </span>
+              </li>
+            </ul>
+
+            <div class="servico-preco-box">
+              <span class="info-rotulo">Valor</span>
+              <span id="info-preco" class="info-valor"></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ----- Prestador ----- -->
+        <section id="prestador-card" class="card prestador-card" hidden>
+          <h2 class="card-titulo">Sobre o prestador</h2>
+
+          <div class="prestador-topo">
+            <!-- Mostra a foto; se não houver ou falhar, aparecem as iniciais -->
+            <div class="prestador-avatar">
+              <img id="prestador-foto" alt="" hidden />
+              <span id="prestador-iniciais" aria-hidden="true"></span>
+            </div>
+
+            <div class="prestador-identidade">
+              <strong id="prestador-nome" class="prestador-nome"></strong>
+              <span class="perfil-chip">Prestador</span>
+            </div>
+          </div>
+
+          <!-- Reaproveita o estilo dos detalhes do serviço -->
+          <ul class="servico-detalhes">
+            <li>
+              <i class="ti ti-briefcase"></i>
+              <span class="detalhe-texto">
+                <span class="detalhe-rotulo">Experiência</span>
+                <span class="detalhe-valor" id="prestador-experiencia"></span>
+              </span>
+            </li>
+            <li>
+              <i class="ti ti-calendar-event"></i>
+              <span class="detalhe-texto">
+                <span class="detalhe-rotulo">Na plataforma desde</span>
+                <span class="detalhe-valor" id="prestador-desde"></span>
+              </span>
+            </li>
+          </ul>
+
+          <div id="prestador-descricao-bloco" class="descricao-bloco" hidden>
+            <p id="prestador-descricao" class="servico-descricao"></p>
+            <button type="button" id="prestador-btn-descricao" class="btn-ver-mais" aria-expanded="false" hidden>
+              Ver mais
+            </button>
+          </div>
+        </section>
+
+        <!-- ----- Horários do prestador ----- -->
+        <section id="disponibilidades-card" class="card" hidden>
+          <h2 class="card-titulo">Horários do prestador</h2>
+          <p class="disponibilidades-subtitulo">
+            Escolha uma data e um horário dentro dos períodos abaixo.
+          </p>
+
+          <div id="disponibilidades-lista" class="disponibilidades-lista" aria-live="polite">
+            <span class="lista-vazio">Carregando horários do prestador...</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== Coluna direita: formulário ===== -->
+      <aside class="agendar-coluna agendar-lateral">
+        <form id="form-agendamento" class="card form-agendamento" hidden>
+          <h2 class="card-titulo">Escolha o dia e a hora</h2>
+
+          <div class="campo">
+            <label for="input-data"><i class="ti ti-calendar"></i> Data</label>
+            <input type="date" id="input-data" name="data" required />
+          </div>
+
+          <div class="campo">
+            <label for="input-horario"><i class="ti ti-clock"></i> Horário</label>
+            <input type="time" id="input-horario" name="horario" required />
+          </div>
+
+          <!-- NOVO: recorrência. Só aparece para empresas -->
+          <div id="bloco-recorrencia" class="recorrencia-bloco" hidden>
+            <div class="campo">
+              <label for="recorrencia"><i class="ti ti-repeat"></i> Repetir</label>
+              <select id="recorrencia" name="recorrencia">
+                <option value="NENHUMA">Não repetir</option>
+                <option value="SEMANAL">Toda semana</option>
+                <option value="MENSAL">Todo mês</option>
+              </select>
+            </div>
+
+            <div class="campo" id="campo-data-fim" hidden>
+              <label for="data-fim"><i class="ti ti-calendar-off"></i> Repetir até</label>
+              <input type="date" id="data-fim" name="dataFim" />
+            </div>
+          </div>
+
+          <!-- Endereço onde o serviço será realizado -->
+          <fieldset class="endereco-bloco">
+            <legend><i class="ti ti-map-pin"></i> Endereço do atendimento</legend>
+
+            <div class="campo">
+              <label for="input-cep">CEP</label>
+              <input type="text" id="input-cep" inputmode="numeric" maxlength="9"
+                     placeholder="00000-000" autocomplete="postal-code" required />
+              <small id="cep-status" class="dica-campo" hidden></small>
+            </div>
+
+            <div class="campo">
+              <label for="input-rua">Rua</label>
+              <input type="text" id="input-rua" maxlength="120" autocomplete="address-line1" required />
+            </div>
+
+            <div class="campo-linha">
+              <div class="campo">
+                <label for="input-numero">Número</label>
+                <input type="text" id="input-numero" maxlength="10" required />
+              </div>
+              <div class="campo">
+                <label for="input-complemento">Complemento</label>
+                <input type="text" id="input-complemento" maxlength="60" placeholder="Opcional" />
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="input-bairro">Bairro</label>
+              <input type="text" id="input-bairro" maxlength="80" required />
+            </div>
+
+            <div class="campo-linha campo-linha-uf">
+              <div class="campo">
+                <label for="input-cidade">Cidade</label>
+                <input type="text" id="input-cidade" maxlength="80" autocomplete="address-level2" required />
+              </div>
+              <div class="campo">
+                <label for="input-estado">UF</label>
+                <input type="text" id="input-estado" maxlength="2" placeholder="SP" required />
+              </div>
+            </div>
+          </fieldset>
+
+          <div id="msg-erro" class="aviso aviso-erro" role="alert" hidden></div>
+
+          <button type="submit" id="btn-confirmar" class="btn-secundario btn-confirmar">
+            Confirmar agendamento
+          </button>
+        </form>
+
+        <div id="msg-sucesso" class="card msg-sucesso" role="status" hidden>
+          <i class="ti ti-circle-check"></i>
+          <div>
+            <strong>Agendamento criado!</strong>
+            <p>Estamos te redirecionando...</p>
+          </div>
+        </div>
+      </aside>
+
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="agendamento.js"></script>
+  
+</body>
+</html>

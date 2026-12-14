@@ -1,0 +1,531 @@
+/* agendamento.css - Tela de criação de agendamento
+   Carregar DEPOIS do user-dashboard.css (usa as mesmas variáveis, navbar, .card e botões). */
+
+/* O atributo hidden precisa vencer os "display: flex/grid" abaixo.
+   Por isso não precisa repetir regras [hidden] em cada componente. */
+[hidden] { display: none !important; }
+
+/* ---------- Título da página ---------- */
+.agendar-titulo { display: flex; align-items: center; gap: 18px; }
+
+.agendar-icone {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: var(--azul-claro);
+    color: var(--azul);
+    font-size: 1.7rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.agendar-titulo h1 { font-size: 1.5rem; }
+.contratante-info { color: var(--texto-suave); font-size: 0.93rem; margin-top: 2px; }
+
+/* ---------- Avisos (carregando / erro) ---------- */
+.aviso {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 0.93rem;
+}
+
+.aviso-info { background: var(--azul-claro); color: var(--azul); }
+.aviso-erro { background: var(--vermelho-claro); color: var(--vermelho); font-weight: 600; }
+
+.girando { animation: girar 1s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ---------- Layout: serviço/prestador/horários à esquerda, formulário à direita ---------- */
+.agendar-grid {
+    display: grid;
+    grid-template-columns: 1fr minmax(300px, 380px);
+    gap: 24px;
+    align-items: start;
+}
+
+/* min-width:0 é essencial: sem ele, uma palavra gigante estica a coluna
+   inteira e o card passa do tamanho da tela. */
+.agendar-grid > *,
+.agendar-coluna,
+.servico-card,
+.servico-corpo,
+.prestador-card {
+    min-width: 0;
+}
+
+.agendar-coluna { display: flex; flex-direction: column; gap: 24px; }
+.agendar-lateral { position: sticky; top: 88px; }
+
+/* ---------- Card do serviço ---------- */
+.servico-card { padding: 0; overflow: hidden; }
+
+.servico-imagem {
+    display: block;
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+    background: var(--cinza-claro);
+}
+
+.servico-corpo { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+
+.servico-topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.servico-id { color: var(--texto-suave); font-size: 0.85rem; }
+
+.servico-titulo { font-size: 1.4rem; line-height: 1.25; overflow-wrap: anywhere; }
+
+.servico-preco-box {
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    padding: 12px 24px;
+    background: var(--azul-claro);
+    border-radius: 14px;
+    margin-top: 4px;
+}
+
+/* ---------- Descrição (serviço e prestador) ---------- */
+.descricao-bloco { margin: 10px 0 4px; }
+
+.servico-descricao {
+    margin: 0;
+    color: var(--texto-suave);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    max-width: 70ch;
+
+    /* Quebra palavras gigantes e respeita os "Enter" digitados pelo prestador */
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+/* Recolhida: mostra só 4 linhas, com "..." no fim */
+.servico-descricao.recolhida {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.btn-ver-mais {
+    margin-top: 6px;
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--azul);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-ver-mais:hover { text-decoration: underline; }
+
+/* ---------- Detalhes em mini-cards (serviço e prestador) ---------- */
+.servico-card .servico-detalhes,
+.prestador-card .servico-detalhes {
+    list-style: none;       /* tira as bolinhas */
+    margin: 16px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.servico-detalhes li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    min-width: 0;
+}
+
+/* Ícone dentro de um quadradinho azul claro */
+.servico-detalhes li > i {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--azul-claro);
+    color: var(--azul);
+    font-size: 1.15rem;
+}
+
+/* Rótulo em cima, valor embaixo */
+.detalhe-texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.detalhe-rotulo {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+}
+
+.detalhe-valor {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--texto);
+    line-height: 1.35;
+    overflow-wrap: anywhere;  /* nomes longos de bairro quebram em vez de vazar */
+}
+
+/* ---------- Card "Sobre o prestador" ---------- */
+.prestador-topo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 4px;
+}
+
+/* Círculo com a foto (ou as iniciais) */
+.prestador-avatar {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--azul-claro);
+    color: var(--azul);
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+.prestador-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* corta sem deformar a foto */
+}
+
+.prestador-identidade {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+}
+
+.prestador-nome {
+    font-size: 1.05rem;
+    color: var(--texto);
+    overflow-wrap: anywhere;
+}
+
+.prestador-card .descricao-bloco { margin-top: 14px; }
+
+/* ---------- Horários do prestador ---------- */
+.disponibilidades-subtitulo { color: var(--texto-suave); font-size: 0.93rem; margin: -8px 0 16px; }
+
+.disponibilidades-lista { display: flex; flex-direction: column; gap: 10px; }
+
+.disp-dia {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px;
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--borda);
+    border-radius: 12px;
+    background: #fff;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.disp-dia-nome { font-weight: 600; }
+.disp-faixas { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+
+.faixa {
+    background: var(--cinza-claro);
+    color: var(--texto);
+    font-size: 0.85rem;
+    padding: 3px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+/* Dia que bate com a data escolhida no formulário */
+.disp-dia.ativo { background: var(--azul-claro); border-color: var(--azul); }
+.disp-dia.ativo .faixa { background: #fff; color: var(--azul); font-weight: 600; }
+
+.lista-vazio {
+    text-align: center;
+    color: var(--texto-suave);
+    padding: 24px 16px;
+    background: var(--fundo);
+    border: 1px dashed var(--borda);
+    border-radius: 12px;
+}
+
+/* ---------- Formulário ---------- */
+.form-agendamento { display: flex; flex-direction: column; gap: 16px; }
+.form-agendamento .card-titulo { margin-bottom: 2px; }
+
+.campo { display: flex; flex-direction: column; gap: 6px; }
+
+.campo label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.campo label i { color: var(--azul); }
+
+.campo input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-botao);
+    background: #fff;
+    color: var(--texto);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo input:hover { border-color: #c9d2de; }
+.campo input:focus { outline: none; border-color: var(--azul); box-shadow: 0 0 0 3px rgba(29, 95, 209, 0.2); }
+
+.btn-confirmar { width: 100%; justify-content: center; padding: 12px 20px; font-size: 1rem; }
+.btn-confirmar:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ---------- Sucesso ---------- */
+.msg-sucesso {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--verde-claro);
+    color: var(--verde);
+}
+
+.msg-sucesso i { font-size: 2.2rem; }
+.msg-sucesso p { color: var(--texto-suave); font-size: 0.9rem; }
+
+/* ---------- Slider da apresentação ---------- */
+.slider {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--cinza-claro);
+    touch-action: pan-y; /* permite rolar a página na vertical e arrastar na horizontal */
+}
+
+.slider:focus-visible { outline-offset: -3px; }
+
+.slider-faixa {
+    display: flex;
+    height: 100%;
+    transition: transform 0.35s ease;
+}
+
+.slider-slide { flex: 0 0 100%; height: 100%; }
+
+/* contain: mostra a imagem inteira (prints e passo a passo não são cortados) */
+.slider-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+}
+
+.slider-seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    color: var(--azul-escuro);
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--sombra);
+    transition: background 0.2s;
+}
+
+.slider-seta:hover { background: #fff; }
+.slider-anterior { left: 12px; }
+.slider-proximo { right: 12px; }
+
+.slider-contador {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 3px 12px;
+    border-radius: 999px;
+    background: rgba(15, 42, 74, 0.75);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.slider-bolinhas {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(15, 42, 74, 0.55);
+}
+
+.slider-bolinha {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    transition: width 0.2s, background 0.2s;
+}
+
+.slider-bolinha.ativa { width: 22px; background: #fff; }
+
+/* ---------- Apresentação automática: botão e barra de progresso ---------- */
+.slider-pausar {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(15, 42, 74, 0.75);
+    color: #fff;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.slider-pausar:hover { background: var(--azul-escuro); }
+
+.slider-progresso {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: rgba(15, 42, 74, 0.2);
+    overflow: hidden;
+}
+
+.slider-progresso span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--azul);
+    transform-origin: left;
+    transform: scaleX(0);
+    animation: sliderProgresso var(--slider-duracao, 5s) linear forwards;
+}
+
+/* Mouse em cima, foco de teclado, aba oculta ou botão pausar: congela a barra */
+.slider-progresso.pausada span { animation-play-state: paused; }
+
+/* Pausado pelo usuário: a barra some, só o botão mostra o estado */
+.slider-progresso.parada span { transform: scaleX(0); animation: none; }
+
+@keyframes sliderProgresso {
+    from { transform: scaleX(0); }
+    to   { transform: scaleX(1); }
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 960px) {
+    .agendar-grid { grid-template-columns: 1fr; }
+    .agendar-lateral { position: static; }
+}
+
+@media (max-width: 640px) {
+    .servico-corpo { padding: 18px; }
+    .disp-dia { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .disp-faixas { justify-content: flex-start; }
+
+    .slider-seta { width: 34px; height: 34px; font-size: 1.1rem; }
+    .slider-anterior { left: 8px; }
+    .slider-proximo { right: 8px; }
+    .slider-pausar { width: 30px; height: 30px; top: 8px; left: 8px; }
+    .slider-contador { top: 8px; right: 8px; }
+}
+
+/* Celular: um mini-card por linha */
+@media (max-width: 560px) {
+    .servico-card .servico-detalhes,
+    .prestador-card .servico-detalhes {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slider-faixa { transition: none; }
+}
+
+/* ---------- Endereço do atendimento (formulário) ---------- */
+.endereco-bloco {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.endereco-bloco legend {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.endereco-bloco legend i { color: var(--azul); }
+
+/* Dois campos lado a lado (número + complemento, cidade + UF) */
+.campo-linha {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+/* Cidade ocupa mais espaço que a UF */
+.campo-linha-uf { grid-template-columns: minmax(0, 1fr) 84px; }
+
+.campo { min-width: 0; }
+
+.dica-campo { font-size: 0.78rem; color: var(--texto-suave); }
+.dica-campo.dica-erro { color: var(--vermelho); font-weight: 600; }
+
+/* O formulário ficou mais alto: se não couber na tela, rola dentro da coluna
+   (senão o botão "Confirmar" ficaria inalcançável com a coluna fixa) */
+.agendar-lateral {
+    max-height: calc(100vh - 104px);
+    overflow-y: auto;
+}
+
+@media (max-width: 960px) {
+    .agendar-lateral { max-height: none; overflow: visible; }
+}

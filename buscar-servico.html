@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buscar Serviços · Nexo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="page">
+
+  <a class="btn-voltar" href="user-dashboard.html">← Voltar para o painel</a>
+
+  <!-- Busca -->
+  <div class="card">
+    <form id="formBusca" class="search-form">
+      <input type="text" id="buscaTitulo" placeholder="Buscar por título do serviço">
+      <input type="text" id="buscaCategoria" placeholder="Categoria">
+      <button type="submit" class="btn-primario btn-buscar">Buscar</button>
+      <button type="button" id="btnLimpar" class="btn-limpar">Limpar</button>
+    </form>
+  </div>
+
+  <!-- Resultados -->
+  <div class="service-grid" id="gridServicos">
+    <p class="estado-carregando">Carregando serviços...</p>
+  </div>
+
+</div>
+
+<script src="config.js"></script>
+<script src="buscar-servico.js"></script>
+
+</body>
+</html>
