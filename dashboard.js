@@ -1,6 +1,6 @@
 // dashboard.js - Perfil do Prestador
 
-
+const API_BASE_URL = "https://nexo-backend-9yyb.onrender.com";
 const API_URL = `${API_BASE_URL}/prestador/me`;
 const UPDATE_URL = `${API_BASE_URL}/prestador/update`;
 const AGENDAMENTO_BASE_URL = `${API_BASE_URL}/agendamento`;
